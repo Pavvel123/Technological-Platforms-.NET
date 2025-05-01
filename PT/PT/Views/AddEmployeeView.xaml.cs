@@ -18,11 +18,11 @@ namespace PT.Views
     /// <summary>
     /// Logika interakcji dla klasy AddEmployeeDialog.xaml
     /// </summary>
-    public partial class AddEmployeeDialog : Window
+    public partial class AddEmployeeView : Window
     {
-        public Employee NewEmployee { get; private set; }
+        public EmployeeModel NewEmployee { get; private set; }
 
-        public AddEmployeeDialog()
+        public AddEmployeeView()
         {
             InitializeComponent();
         }
@@ -37,7 +37,7 @@ namespace PT.Views
                 return;
             }
 
-            NewEmployee = new Employee
+            NewEmployee = new EmployeeModel
             {
                 Name = NameTextBox.Text,
                 Surname = SurnameTextBox.Text,

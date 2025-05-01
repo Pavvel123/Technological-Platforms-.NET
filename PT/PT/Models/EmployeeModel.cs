@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 
 namespace PT.Models
 {
-    public class Employee : INotifyPropertyChanged
+    public class EmployeeModel : INotifyPropertyChanged
     {
         private string _name;
         private string _surname;
@@ -13,7 +13,7 @@ namespace PT.Models
         private string _position;
 
         public event PropertyChangedEventHandler PropertyChanged;
-        public ObservableCollection<Employee> Subordinates { get; set; } = new ObservableCollection<Employee>();
+        public ObservableCollection<EmployeeModel> Subordinates { get; set; } = new ObservableCollection<EmployeeModel>();
 
         public string Name
         {

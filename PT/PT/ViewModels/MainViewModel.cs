@@ -1,6 +1,6 @@
-﻿using PT.Models;
-using PT.ViewModels.Base;
-using PT.ViewModels.Commands;
+﻿using PT.Commands;
+using PT.Commands.EmployeeCommands;
+using PT.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -9,42 +9,35 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
+using System.Xaml;
 
 namespace PT.ViewModels
 {
-    public class MainViewModel : ViewModelBase
+    public class MainViewModel : BaseViewModel
     {
-        private Employee _selectedEmployee;
+        private EmployeeModel _selectedEmployee;
 
-        public ObservableCollection<Employee> Employees { get; set; } = new ObservableCollection<Employee>();
+        public ObservableCollection<EmployeeModel> Employees { get; set; } = new ObservableCollection<EmployeeModel>();
 
-        // Aktualizowanie danych o pracownikach
-        public Employee SelectedEmployee
+        public EmployeeModel? SelectedEmployee
         {
-            get => _selectedEmployee;
-            set => Set(ref _selectedEmployee, value);
+            get;// => _selectedEmployee;
+            set;// => Set(ref _selectedEmployee, value);
         }
 
-        // Komendy
-        public ICommand GenerateDataCommand { get; }
+        public ICommand GenerateEmployeesCommand { get; }
         public ICommand ShowVersionCommand { get; }
         public ICommand ExitCommand { get; }
-        public ICommand AddEmployeeCommand { get; }
+        public ICommand CreateEmployeeCommand { get; }
         public ICommand DeleteEmployeeCommand { get; }
 
         public MainViewModel()
         {
-            GenerateDataCommand = new RelayCommand(() => EmployeeCommands.GenerateExampleData(Employees));
-            ShowVersionCommand = new RelayCommand(EmployeeCommands.ShowVersion);
-            ExitCommand = new RelayCommand(() => Application.Current.Shutdown());
-            AddEmployeeCommand = new RelayCommand(
-                () => EmployeeCommands.AddEmployee(SelectedEmployee),
-                () => SelectedEmployee != null
-         );
-            DeleteEmployeeCommand = new RelayCommand(
-                () => EmployeeCommands.DeleteEmployee(SelectedEmployee, Employees),
-                () => SelectedEmployee != null
-            );
+            GenerateEmployeesCommand = new GenerateEmployeesCommand(Employees);
+            ShowVersionCommand = new ShowVersionCommand();
+            ExitCommand = new ExitCommand();
+            CreateEmployeeCommand = new CreateEmployeeCommand();
+            DeleteEmployeeCommand = new DeleteEmployeeCommand(Employees);
         }
     }
 }

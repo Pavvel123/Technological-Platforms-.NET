@@ -15,9 +15,9 @@ namespace PT.Views
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class MainWindowView : Window
     {
-        public MainWindow()
+        public MainWindowView()
         {
             InitializeComponent();
         }
@@ -26,7 +26,7 @@ namespace PT.Views
         {
             if (DataContext is MainViewModel viewModel)
             {
-                viewModel.SelectedEmployee = e.NewValue as Models.Employee;
+                viewModel.SelectedEmployee = e.NewValue as Models.EmployeeModel;
             }
         }
     }
