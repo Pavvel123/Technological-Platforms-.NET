@@ -1,4 +1,5 @@
 ﻿using PT.Models;
+using PT.Views;
 using System.Collections.ObjectModel;
 using System.Windows;
 
@@ -23,38 +24,55 @@ namespace PT.ViewModels.Commands
             MessageBox.Show("Wersja aplikacji: 1.0.0", "Informacja o wersji");
         }
 
-        public static void AddEmployee(Employee selectedEmployee,
-                             string name = "Nowy",
-                             string surname = "Pracownik",
-                             string position = "Asystent",
-                             double salary = 3000,
-                             int internship = 0)
+        public static void AddEmployee(Employee? selectedEmployee)
         {
             if (selectedEmployee == null) return;
 
-            selectedEmployee.Subordinates.Add(new Employee
+            var dialog = new AddEmployeeDialog();
+            if (dialog.ShowDialog() == true && dialog.NewEmployee != null)
             {
-                Name = name,
-                Surname = surname,
-                Position = position,
-                Salary = salary,
-                Internship = internship
-            });
+                selectedEmployee.Subordinates.Add(dialog.NewEmployee);
+            }
         }
 
         public static void DeleteEmployee(Employee selectedEmployee, ObservableCollection<Employee> employees)
         {
-            if (selectedEmployee != null)
+            if (selectedEmployee == null) return;
+
+            // Rekurencyjna funkcja pomocnicza
+            bool RemoveEmployeeFromHierarchy(Employee current, Employee toRemove)
             {
-                foreach (var employee in employees)
+                if (current.Subordinates.Contains(toRemove))
                 {
-                    if (employee.Subordinates.Contains(selectedEmployee))
+                    current.Subordinates.Remove(toRemove);
+                    return true;
+                }
+
+                foreach (var subordinate in current.Subordinates)
+                {
+                    if (RemoveEmployeeFromHierarchy(subordinate, toRemove))
                     {
-                        employee.Subordinates.Remove(selectedEmployee);
-                        return;
+                        return true;
                     }
                 }
+
+                return false;
+            }
+
+            // Próba usunięcia z głównej kolekcji
+            if (employees.Contains(selectedEmployee))
+            {
                 employees.Remove(selectedEmployee);
+                return;
+            }
+
+            // Przeszukanie całej hierarchii
+            foreach (var employee in employees)
+            {
+                if (RemoveEmployeeFromHierarchy(employee, selectedEmployee))
+                {
+                    return;
+                }
             }
         }
     }

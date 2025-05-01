@@ -40,7 +40,7 @@ namespace PT.ViewModels
             AddEmployeeCommand = new RelayCommand(
                 () => EmployeeCommands.AddEmployee(SelectedEmployee),
                 () => SelectedEmployee != null
-            );
+         );
             DeleteEmployeeCommand = new RelayCommand(
                 () => EmployeeCommands.DeleteEmployee(SelectedEmployee, Employees),
                 () => SelectedEmployee != null

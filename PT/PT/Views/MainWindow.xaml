@@ -50,6 +50,8 @@
                         <MenuItem Header="Delete" Command="{Binding DeleteEmployeeCommand}"/>
                     </ContextMenu>
                 </TreeView.ContextMenu>
+                
+                
             </TreeView>
 
             <ScrollViewer Grid.Column="1" Margin="5">
