@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using PT.ViewModels;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +20,14 @@ namespace PT.Views
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void TreeView_SelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+        {
+            if (DataContext is MainViewModel viewModel)
+            {
+                viewModel.SelectedEmployee = e.NewValue as Models.Employee;
+            }
         }
     }
 }
