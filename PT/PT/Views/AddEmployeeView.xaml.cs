@@ -30,7 +30,7 @@ namespace PT.Views
 
 
         private void AddButton_Click(object sender, RoutedEventArgs e)
-        {
+        {/*
             if (!double.TryParse(SalaryTextBox.Text, out double salary))
             {
                 MessageBox.Show("Wprowadź poprawną wartość wynagrodzenia");
@@ -47,7 +47,7 @@ namespace PT.Views
             };
 
             DialogResult = true;
-            Close();
+            Close();*/
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)

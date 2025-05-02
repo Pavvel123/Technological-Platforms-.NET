@@ -16,7 +16,7 @@ namespace PT.Commands
 
         public override void Execute(object parameter)
         {
-            MessageBox.Show("Wersja 1.0.0", "Informacja", MessageBoxButton.OK, MessageBoxImage.Information);
+            MessageBox.Show("Version 1.0.0", "Info", MessageBoxButton.OK, MessageBoxImage.Information);
         }
     }
 }

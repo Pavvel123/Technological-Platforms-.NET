@@ -15,14 +15,55 @@ namespace PT.ViewModels
 {
     public class MainViewModel : BaseViewModel
     {
-        private EmployeeModel _selectedEmployee;
+        private CompanyModel _company;
 
-        public ObservableCollection<EmployeeModel> Employees { get; set; } = new ObservableCollection<EmployeeModel>();
+        public CompanyModel Company
+        {
+            get
+            {
+                return _company;
+            }
+            set
+            {
+                _company = value;
+                OnPropertyChanged(nameof(Company));
+            }
+        }
 
+        private EmployeeModel? _selectedEmployee;
         public EmployeeModel? SelectedEmployee
         {
-            get;// => _selectedEmployee;
-            set;// => Set(ref _selectedEmployee, value);
+            get
+            {
+                return _selectedEmployee;
+            }
+            set
+            {
+                _selectedEmployee = value;
+                OnPropertyChanged(nameof(SelectedEmployee));
+                if (SelectedEmployee != null)
+                {
+                    RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
+                }
+                else
+                {
+                    RecursiveEmployeeTree = null;
+                }
+            }
+        }
+
+        private string? _recursiveEmployeeTree;
+        public string? RecursiveEmployeeTree
+        {
+            get
+            {
+                return _recursiveEmployeeTree;
+            }
+            set
+            {
+                _recursiveEmployeeTree = value;
+                OnPropertyChanged(nameof(RecursiveEmployeeTree));
+            }
         }
 
         public ICommand GenerateEmployeesCommand { get; }
@@ -33,11 +74,13 @@ namespace PT.ViewModels
 
         public MainViewModel()
         {
-            GenerateEmployeesCommand = new GenerateEmployeesCommand(Employees);
+            SelectedEmployee = null;
+            Company = new CompanyModel();
+            GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
             CreateEmployeeCommand = new CreateEmployeeCommand();
-            DeleteEmployeeCommand = new DeleteEmployeeCommand(Employees);
+            DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
         }
     }
 }

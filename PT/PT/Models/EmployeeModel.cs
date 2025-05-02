@@ -4,88 +4,40 @@ using System.Runtime.CompilerServices;
 
 namespace PT.Models
 {
-    public class EmployeeModel : INotifyPropertyChanged
+    public class EmployeeModel
     {
-        private string _name;
-        private string _surname;
-        private int _internship;
-        private double _salary;
-        private string _position;
+        public string Name {  get; set; }
+        public string Surname { get; set; }
+        public int Internship { get; set; }
+        public decimal Salary { get; set; }
+        public string Position { get; set; }
+        public ObservableCollection<EmployeeModel> Subordinates { get; set; }
 
-        public event PropertyChangedEventHandler PropertyChanged;
-        public ObservableCollection<EmployeeModel> Subordinates { get; set; } = new ObservableCollection<EmployeeModel>();
-
-        public string Name
+        public EmployeeModel(string name, string surname, int internship, decimal salary, string position)
         {
-            get => _name;
-            set
-            {
-                if (_name != value)
-                {
-                    _name = value;
-                    OnPropertyChanged();
-                }
-            }
+            Name = name;
+            Surname = surname;
+            Internship = internship;
+            Salary = salary;
+            Position = position;
+            Subordinates = new ObservableCollection<EmployeeModel>();
         }
 
-        public string Surname
+        public static EmployeeModel GenerateEmployee(string name, string surname, int internship, decimal salary, string position)
         {
-            get => _surname;
-            set
-            {
-                if (_surname != value)
-                {
-                    _surname = value;
-                    OnPropertyChanged();
-                }
-            }
+            return new EmployeeModel(name, surname, internship, salary, position);
         }
 
-        public int Internship
+        public static List<EmployeeModel> GenerateEmployees()
         {
-            get => _internship;
-            set
-            {
-                if (_internship != value)
-                {
-                    _internship = value;
-                    OnPropertyChanged();
-                }
-            }
+            EmployeeModel e1 = GenerateEmployee("Jan", "Kowalski", 10, 25000m, "CEO");
+            EmployeeModel e2 = GenerateEmployee("Anna", "Nowak", 5, 15000m, "Manager");
+            EmployeeModel e3 = GenerateEmployee("Piotr", "Wiśniewski", 3, 10000m, "Developer");
+            e1.Subordinates.Add(e2);
+            e2.Subordinates.Add(e3);
+            return new List<EmployeeModel> {e1};
         }
 
-        public double Salary
-        {
-            get => _salary;
-            set
-            {
-                if (_salary != value)
-                {
-                    _salary = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-        public string Position
-        {
-            get => _position;
-            set
-            {
-                if (_position != value)
-                {
-                    _position = value;
-                    OnPropertyChanged();
-                }
-            }
-        }
-
-
-        protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
-        {
-            PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
-        }
-
-        public override string ToString() => $"{Name} {Surname} ({Position})";
+        public override string ToString() => $"Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}";
     }
 }
