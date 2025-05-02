@@ -24,19 +24,50 @@ namespace PT.Models
         public void AddEmployee(EmployeeModel employee)
         {
             Employees.Add(employee);
-            
         }
 
         public void RemoveEmployee(EmployeeModel employee)
         {
-            Employees.Remove(employee);
+            // Recursive function to remove an employee from the hierarchy
+            bool RemoveEmployeeFromHierarchy(EmployeeModel current, EmployeeModel toRemove)
+            {
+                if (current.Subordinates.Contains(toRemove))
+                {
+                    current.Subordinates.Remove(toRemove);
+                    return true;
+                }
+
+                foreach (var subordinate in current.Subordinates)
+                {
+                    if (RemoveEmployeeFromHierarchy(subordinate, toRemove))
+                    {
+                        return true;
+                    }
+                }
+
+                return false;
+            }
+
+            if (Employees.Contains(employee))
+            {
+                Employees.Remove(employee);
+                return;
+            }
+
+            foreach (var e in Employees)
+            {
+                if (RemoveEmployeeFromHierarchy(e, employee))
+                {
+                    return;
+                }
+            }
         }
 
         public void PopulateEmployees(List<EmployeeModel> newEmployees)
         {
             foreach (var employee in newEmployees)
             {
-                Employees.Add(employee);
+                AddEmployee(employee);
             }
         }
 

@@ -50,15 +50,6 @@ namespace PT.ViewModels
                         if (e.NewItems != null)
                         {
                             RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
-                            //foreach (EmployeeModel employee in e.NewItems)
-                            //{
-                            //    employee.PropertyChanged += (s, e) =>
-                            //    {
-                            //        if (e.PropertyName == nameof(EmployeeModel.Subordinates))
-                            //        {
-                            //        }
-                            //    };
-                            //}
                         }
                     };
                 }
@@ -98,8 +89,6 @@ namespace PT.ViewModels
             ExitCommand = new ExitCommand();
             CreateEmployeeCommand = new CreateEmployeeCommand();
             DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
-
-            
         }
     }
 }
