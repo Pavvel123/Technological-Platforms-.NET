@@ -44,6 +44,23 @@ namespace PT.ViewModels
                 if (SelectedEmployee != null)
                 {
                     RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
+                    
+                    SelectedEmployee.Subordinates.CollectionChanged += (s, e) =>
+                    {
+                        if (e.NewItems != null)
+                        {
+                            RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
+                            //foreach (EmployeeModel employee in e.NewItems)
+                            //{
+                            //    employee.PropertyChanged += (s, e) =>
+                            //    {
+                            //        if (e.PropertyName == nameof(EmployeeModel.Subordinates))
+                            //        {
+                            //        }
+                            //    };
+                            //}
+                        }
+                    };
                 }
                 else
                 {
@@ -81,6 +98,8 @@ namespace PT.ViewModels
             ExitCommand = new ExitCommand();
             CreateEmployeeCommand = new CreateEmployeeCommand();
             DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+
+            
         }
     }
 }

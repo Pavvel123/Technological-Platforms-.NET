@@ -20,11 +20,12 @@ namespace PT.Commands.EmployeeCommands
         {
             if (parameter is EmployeeModel selectedEmployee)
             {
-                var dialog = new AddEmployeeView();
-                if (dialog.ShowDialog() == true && dialog.NewEmployee != null)
-                {
-                    selectedEmployee.Subordinates.Add(dialog.NewEmployee);
-                }
+                var dialog = new AddEmployeeView(selectedEmployee);
+                dialog.ShowDialog();
+                //if (dialog.ShowDialog() == true && dialog.NewEmployee != null)
+                //{
+                //    selectedEmployee.Subordinates.Add(dialog.NewEmployee);
+                //}
             }
         }
     }

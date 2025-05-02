@@ -73,16 +73,16 @@
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
                 <TextBlock Grid.Column="1"
-                       Grid.Row="0"
-                       Text="Employee Details"
-                       FontSize="16"
-                       FontWeight="Bold"
-                       Margin="10"/>
+                           Grid.Row="0"
+                           Text="Employee Details"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="10"/>
                 <ScrollViewer Grid.Column="1"
-                          Grid.Row="1">
+                              Grid.Row="1">
                     <TextBlock Text="{Binding RecursiveEmployeeTree}"
-                           TextWrapping="Wrap"
-                           FontSize="14"/>
+                               TextWrapping="Wrap"
+                               FontSize="14"/>
                 </ScrollViewer>
             </Grid>
 
