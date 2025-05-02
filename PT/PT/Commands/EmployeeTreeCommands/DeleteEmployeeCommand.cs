@@ -22,41 +22,7 @@ namespace PT.Commands.EmployeeCommands
         {
             if(parameter is EmployeeModel selectedEmployee)
             {
-                // Rekurencyjna funkcja pomocnicza
-                bool RemoveEmployeeFromHierarchy(EmployeeModel current, EmployeeModel toRemove)
-                {
-                    if (current.Subordinates.Contains(toRemove))
-                    {
-                        current.Subordinates.Remove(toRemove);
-                        return true;
-                    }
-
-                    foreach (var subordinate in current.Subordinates)
-                    {
-                        if (RemoveEmployeeFromHierarchy(subordinate, toRemove))
-                        {
-                            return true;
-                        }
-                    }
-
-                    return false;
-                }
-
-                // Próba usunięcia z głównej kolekcji
-                if (_company.Employees.Contains(selectedEmployee))
-                {
-                    _company.Employees.Remove(selectedEmployee);
-                    return;
-                }
-
-                // Przeszukanie całej hierarchii
-                foreach (var employee in _company.Employees)
-                {
-                    if (RemoveEmployeeFromHierarchy(employee, selectedEmployee))
-                    {
-                        return;
-                    }
-                }
+                _company.RemoveEmployee(selectedEmployee);
             }
         }
     }

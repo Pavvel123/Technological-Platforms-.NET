@@ -22,10 +22,6 @@ namespace PT.Commands.EmployeeCommands
             {
                 var dialog = new AddEmployeeView(selectedEmployee);
                 dialog.ShowDialog();
-                //if (dialog.ShowDialog() == true && dialog.NewEmployee != null)
-                //{
-                //    selectedEmployee.Subordinates.Add(dialog.NewEmployee);
-                //}
             }
         }
     }
