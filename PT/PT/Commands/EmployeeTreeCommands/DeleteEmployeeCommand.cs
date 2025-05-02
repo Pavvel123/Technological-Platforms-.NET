@@ -1,7 +1,9 @@
 ﻿using PT.Models;
+using PT.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -10,15 +12,15 @@ namespace PT.Commands.EmployeeCommands
 {
     public class DeleteEmployeeCommand : BaseCommand
     {
-        private readonly ObservableCollection<EmployeeModel> _employees;
-
-        public DeleteEmployeeCommand(ObservableCollection<EmployeeModel> employees)
+        private readonly CompanyModel _company;
+        public DeleteEmployeeCommand(CompanyModel company)
         {
-            _employees = employees;
+            _company = company;
         }
+
         public override void Execute(object parameter)
         {
-            if (parameter is EmployeeModel selectedEmployee)
+            if(parameter is EmployeeModel selectedEmployee)
             {
                 // Rekurencyjna funkcja pomocnicza
                 bool RemoveEmployeeFromHierarchy(EmployeeModel current, EmployeeModel toRemove)
@@ -41,14 +43,14 @@ namespace PT.Commands.EmployeeCommands
                 }
 
                 // Próba usunięcia z głównej kolekcji
-                if (_employees.Contains(selectedEmployee))
+                if (_company.Employees.Contains(selectedEmployee))
                 {
-                    _employees.Remove(selectedEmployee);
+                    _company.Employees.Remove(selectedEmployee);
                     return;
                 }
 
                 // Przeszukanie całej hierarchii
-                foreach (var employee in _employees)
+                foreach (var employee in _company.Employees)
                 {
                     if (RemoveEmployeeFromHierarchy(employee, selectedEmployee))
                     {

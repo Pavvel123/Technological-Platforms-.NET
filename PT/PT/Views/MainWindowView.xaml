@@ -7,7 +7,9 @@
         xmlns:vm="clr-namespace:PT.ViewModels"
         xmlns:models="clr-namespace:PT.Models"
         mc:Ignorable="d"
-        Title="Platformy Technologiczne" Height="450" Width="800">
+        Title="Platformy Technologiczne" 
+        Height="450" 
+        Width="800">
 
     <Window.DataContext>
         <vm:MainViewModel />
@@ -17,10 +19,13 @@
 
         <Menu DockPanel.Dock="Top">
             <MenuItem Header="Aplication">
-                <MenuItem Header="Generate employees" Command="{Binding GenerateEmployeesCommand}"/>
-                <MenuItem Header="Version" Command="{Binding ShowVersionCommand}"/>
+                <MenuItem Header="Generate employees" 
+                          Command="{Binding GenerateEmployeesCommand}"/>
+                <MenuItem Header="Version" 
+                          Command="{Binding ShowVersionCommand}"/>
                 <Separator/>
-                <MenuItem Header="Exit" Command="{Binding ExitCommand}"/>
+                <MenuItem Header="Exit"
+                          Command="{Binding ExitCommand}"/>
             </MenuItem>
         </Menu>
 
@@ -30,15 +35,19 @@
                 <ColumnDefinition Width="2*"/>
             </Grid.ColumnDefinitions>
 
-            <TreeView Grid.Column="0" Margin="5" ItemsSource="{Binding Employees}" SelectedItemChanged="TreeView_SelectedItemChanged">
+            <TreeView Grid.Column="0" 
+                      Margin="5" 
+                      ItemsSource="{Binding Company.Employees}" 
+                      SelectedItemChanged="TreeView_SelectedItemChanged">
                 <TreeView.ItemTemplate>
-                    <HierarchicalDataTemplate DataType="{x:Type models:EmployeeModel}" ItemsSource="{Binding Subordinates}">
+                    <HierarchicalDataTemplate DataType="{x:Type models:EmployeeModel}" 
+                                              ItemsSource="{Binding Subordinates}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding Name}" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Name}"/>
                             <TextBlock Text=" "/>
                             <TextBlock Text="{Binding Surname}"/>
                             <TextBlock Text=" ("/>
-                            <TextBlock Text="{Binding Position}" FontStyle="Italic"/>
+                            <TextBlock Text="{Binding Position}"/>
                             <TextBlock Text=")"/>
                         </StackPanel>
                     </HierarchicalDataTemplate>
@@ -46,54 +55,36 @@
 
                 <TreeView.ContextMenu>
                     <ContextMenu>
-                        <MenuItem 
-                            Header="Add Subordinate" 
-                            Command="{Binding CreateEmployeeCommand}"
-                            CommandParameter="{Binding SelectedEmployee}"/>
-                        <MenuItem 
-                            Header="Delete"
-                            Command="{Binding DeleteEmployeeCommand}"
-                            CommandParameter="{Binding SelectedEmployee}"/>
+                        <MenuItem Header="Add Subordinate"
+                                  Command="{Binding CreateEmployeeCommand}"
+                                  CommandParameter="{Binding SelectedEmployee}"/>
+                        <MenuItem Header="Delete"
+                                  Command="{Binding DeleteEmployeeCommand}"
+                                  CommandParameter="{Binding SelectedEmployee}"/>
                     </ContextMenu>
                 </TreeView.ContextMenu>
                 
                 
             </TreeView>
 
-            <ScrollViewer Grid.Column="1" Margin="5">
-                <Grid DataContext="{Binding SelectedEmployee}">
-                    <Grid.RowDefinitions>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="Auto"/>
-                        <RowDefinition Height="*"/>
-                    </Grid.RowDefinitions>
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="Auto"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-
-                    <TextBlock Grid.ColumnSpan="2" Text="Employee Details" 
-                               FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
-
-                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Name:" Margin="5"/>
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Name}" Margin="5"/>
-
-                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Surname:" Margin="5"/>
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding Surname}" Margin="5"/>
-
-                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Position:" Margin="5"/>
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding Position}" Margin="5"/>
-
-                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Salary:" Margin="5"/>
-                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding Salary}" Margin="5"/>
-
-                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Internship:" Margin="5"/>
-                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding Internship}" Margin="5"/>
-                </Grid>
-            </ScrollViewer>
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Grid.Column="1"
+                       Grid.Row="0"
+                       Text="Employee Details"
+                       FontSize="16"
+                       FontWeight="Bold"
+                       Margin="10"/>
+                <ScrollViewer Grid.Column="1"
+                          Grid.Row="1">
+                    <TextBlock Text="{Binding RecursiveEmployeeTree}"
+                           TextWrapping="Wrap"
+                           FontSize="14"/>
+                </ScrollViewer>
+            </Grid>
 
         </Grid>
     </DockPanel>
