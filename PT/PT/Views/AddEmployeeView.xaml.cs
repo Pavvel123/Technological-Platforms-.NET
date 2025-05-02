@@ -1,4 +1,5 @@
 ﻿using PT.Models;
+using PT.ViewModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,32 +23,13 @@ namespace PT.Views
     {
         public EmployeeModel NewEmployee { get; private set; }
 
-        public AddEmployeeView()
+        public AddEmployeeView(EmployeeModel supervisorEmployee)
         {
             InitializeComponent();
-        }
-
-
-
-        private void AddButton_Click(object sender, RoutedEventArgs e)
-        {/*
-            if (!double.TryParse(SalaryTextBox.Text, out double salary))
-            {
-                MessageBox.Show("Wprowadź poprawną wartość wynagrodzenia");
-                return;
-            }
-
-            NewEmployee = new EmployeeModel
-            {
-                Name = NameTextBox.Text,
-                Surname = SurnameTextBox.Text,
-                Position = PositionTextBox.Text,
-                Salary = salary, 
-                Internship = 0
-            };
-
-            DialogResult = true;
-            Close();*/
+            AddEmployeeViewModel vm = new AddEmployeeViewModel(supervisorEmployee);
+            DataContext = vm;
+            if (vm.CloseAction == null)
+                vm.CloseAction = new Action(this.Close);
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)

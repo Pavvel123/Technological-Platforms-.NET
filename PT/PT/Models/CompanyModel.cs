@@ -10,7 +10,11 @@ namespace PT.Models
 {
     public class CompanyModel
     {
-        public ObservableCollection<EmployeeModel> Employees { get; set; }
+        public ObservableCollection<EmployeeModel> Employees
+        {
+            get; 
+            set;
+        }
 
         public CompanyModel()
         {
@@ -20,6 +24,7 @@ namespace PT.Models
         public void AddEmployee(EmployeeModel employee)
         {
             Employees.Add(employee);
+            
         }
 
         public void RemoveEmployee(EmployeeModel employee)
