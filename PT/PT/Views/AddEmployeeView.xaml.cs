@@ -1,0 +1,41 @@
+﻿using PT.Models;
+using PT.ViewModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace PT.Views
+{
+    /// <summary>
+    /// Logika interakcji dla klasy AddEmployeeDialog.xaml
+    /// </summary>
+    public partial class AddEmployeeView : Window
+    {
+        public EmployeeModel NewEmployee { get; private set; }
+
+        public AddEmployeeView(EmployeeModel supervisorEmployee)
+        {
+            InitializeComponent();
+            AddEmployeeViewModel vm = new AddEmployeeViewModel(supervisorEmployee);
+            DataContext = vm;
+            if (vm.CloseAction == null)
+                vm.CloseAction = new Action(this.Close);
+        }
+
+        private void CancelButton_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
+            Close();
+        }
+    }
+}
