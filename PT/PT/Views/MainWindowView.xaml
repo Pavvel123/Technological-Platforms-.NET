@@ -56,6 +56,9 @@
                         <MenuItem Header="Delete"
                                   Command="{Binding DeleteEmployeeCommand}"
                                   CommandParameter="{Binding SelectedEmployee}"/>
+                        <MenuItem Header="LINQ 1"
+                                  Command="{Binding LinqProjectionOddIdCommand}"
+                                  CommandParameter="{Binding SelectedEmployee}"/>
                     </ContextMenu>
                 </TreeView.ContextMenu>
                 
@@ -66,7 +69,10 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
+                
                 <TextBlock Grid.Column="1"
                            Grid.Row="0"
                            Text="Employee Details"
@@ -76,6 +82,19 @@
                 <ScrollViewer Grid.Column="1"
                               Grid.Row="1">
                     <TextBlock Text="{Binding RecursiveEmployeeTree}"
+                               TextWrapping="Wrap"
+                               FontSize="14"/>
+                </ScrollViewer>
+                
+                <TextBlock Grid.Column="1"
+                           Grid.Row="2"
+                           Text="LINQ"
+                           FontSize="16"
+                           FontWeight="Bold"
+                           Margin="10"/>
+                <ScrollViewer Grid.Column="1"
+                              Grid.Row="3">
+                    <TextBlock Text="{Binding LinqResult}"
                                TextWrapping="Wrap"
                                FontSize="14"/>
                 </ScrollViewer>
