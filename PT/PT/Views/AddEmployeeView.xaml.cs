@@ -23,10 +23,10 @@ namespace PT.Views
     {
         public EmployeeModel NewEmployee { get; private set; }
 
-        public AddEmployeeView(EmployeeModel supervisorEmployee)
+        public AddEmployeeView(CompanyModel company, EmployeeModel supervisorEmployee)
         {
             InitializeComponent();
-            AddEmployeeViewModel vm = new AddEmployeeViewModel(supervisorEmployee);
+            AddEmployeeViewModel vm = new AddEmployeeViewModel(company, supervisorEmployee);
             DataContext = vm;
             if (vm.CloseAction == null)
                 vm.CloseAction = new Action(this.Close);

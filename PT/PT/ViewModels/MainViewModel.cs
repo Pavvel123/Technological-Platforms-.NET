@@ -47,10 +47,7 @@ namespace PT.ViewModels
                     
                     SelectedEmployee.Subordinates.CollectionChanged += (s, e) =>
                     {
-                        if (e.NewItems != null)
-                        {
-                            RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
-                        }
+                        RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
                     };
                 }
                 else
@@ -87,7 +84,7 @@ namespace PT.ViewModels
             GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
-            CreateEmployeeCommand = new CreateEmployeeCommand();
+            CreateEmployeeCommand = new CreateEmployeeCommand(_company);
             DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
         }
     }
