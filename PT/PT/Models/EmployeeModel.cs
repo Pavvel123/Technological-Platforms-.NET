@@ -12,6 +12,7 @@ namespace PT.Models
         public decimal Salary { get; set; }
         public string Position { get; set; }
         public ObservableCollection<EmployeeModel> Subordinates { get; set; }
+        public HolidayModel Holiday { get; set; }
         public string ShortToString => $"{Name} {Surname} ({Position})";
 
         public EmployeeModel(string name, string surname, int internship, decimal salary, string position)
