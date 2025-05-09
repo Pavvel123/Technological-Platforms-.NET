@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="Platformy Technologiczne" 
         Height="450" 
-        Width="800">
+        Width="1400">
 
     <Window.DataContext>
         <vm:MainViewModel />
@@ -43,12 +43,7 @@
                     <HierarchicalDataTemplate DataType="{x:Type models:EmployeeModel}" 
                                               ItemsSource="{Binding Subordinates}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding Name}"/>
-                            <TextBlock Text=" "/>
-                            <TextBlock Text="{Binding Surname}"/>
-                            <TextBlock Text=" ("/>
-                            <TextBlock Text="{Binding Position}"/>
-                            <TextBlock Text=")"/>
+                            <TextBlock Text="{Binding ShortToString}"/>
                         </StackPanel>
                     </HierarchicalDataTemplate>
                 </TreeView.ItemTemplate>

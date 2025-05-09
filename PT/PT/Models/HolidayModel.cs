@@ -33,5 +33,10 @@ namespace PT.Models
             AdditionalHoliday = additionalHoliday;
             HolidayMonth = holidayMonth;
         }
+
+        public override string ToString()
+        {
+            return $"Holiday: prim: {PrimaryHoliday}, add: {AdditionalHoliday}, month: {HolidayMonth}";
+        }
 	}
 }

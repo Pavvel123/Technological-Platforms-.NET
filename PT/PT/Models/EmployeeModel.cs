@@ -1,4 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿using PT.Enums;
+using PT.Utils;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
 
@@ -6,7 +8,7 @@ namespace PT.Models
 {
     public class EmployeeModel
     {
-        public Guid Id { get; set; }
+        public int Id { get; set; }
 
         private string _name;
         public string Name
@@ -79,24 +81,25 @@ namespace PT.Models
         }
         public ObservableCollection<EmployeeModel> Subordinates { get; set; }
         public HolidayModel Holiday { get; set; }
-        public string ShortToString => $"{Name} {Surname} ({Position})";
+        public string ShortToString => $"{Id}. {Name} {Surname} ({Position})";
 
-        public EmployeeModel(string name, string surname, int internship, decimal salary, string position)
+        public EmployeeModel(string name, string surname, int internship, decimal salary, string position, int primaryHoliday, int additionalHoliday, Month holidayMonth)
         {
-            Id = Guid.NewGuid();
+            Id = IdGenerator.Generate();
             Name = name;
             Surname = surname;
             Internship = internship;
             Salary = salary;
             Position = position;
             Subordinates = new ObservableCollection<EmployeeModel>();
+            Holiday = new HolidayModel(primaryHoliday, additionalHoliday, holidayMonth);
         }
 
-        public static EmployeeModel GenerateEmployee(string name, string surname, int internship, decimal salary, string position)
+        public static EmployeeModel GenerateEmployee(string name, string surname, int internship, decimal salary, string position, int primaryHoliday, int additionalHoliday, Month holidayMonth)
         {
             try
             {
-                return new EmployeeModel(name, surname, internship, salary, position);
+                return new EmployeeModel(name, surname, internship, salary, position, primaryHoliday, additionalHoliday, holidayMonth);
             }
             catch (Exception)
             {
@@ -104,14 +107,38 @@ namespace PT.Models
             }
         }
 
-        public static List<EmployeeModel> GenerateEmployees()
+        public static List<EmployeeModel> GenerateEmployees(int count)
         {
-            EmployeeModel e1 = GenerateEmployee("Jan", "Kowalski", 10, 25000m, "CEO");
-            EmployeeModel e2 = GenerateEmployee("Anna", "Nowak", 5, 15000m, "Manager");
-            EmployeeModel e3 = GenerateEmployee("Piotr", "Wiśniewski", 3, 10000m, "Developer");
-            e1.AddSubordinate(e2);
-            e2.AddSubordinate(e3);
-            return new List<EmployeeModel> {e1};
+            List<EmployeeModel> employees = new List<EmployeeModel>();
+            NameGenerator nameGenerator = new NameGenerator();
+            SurnameGenerator surnameGenerator = new SurnameGenerator();
+            PositionGenerator positionGenerator = new PositionGenerator();
+            Random random = new Random();
+            for (int i = 0; i < count; i++)
+            {
+                string name = nameGenerator.Generate();
+                string surname = surnameGenerator.Generate();
+                int internship = random.Next(0, 15);
+                decimal salary = random.Next(5000, 20000);
+                string position = positionGenerator.Generate();
+                int primaryHoliday = random.Next(1, 21);
+                int additionalHoliday = random.Next(1, 11);
+                Month holidayMonth = (Month)random.Next(1, 13);
+                EmployeeModel employee = GenerateEmployee(name, surname, internship, salary, position, primaryHoliday, additionalHoliday, holidayMonth);
+                employees.Add(employee);
+            }
+
+            foreach (var e in employees)
+            {
+                int eIndex = employees.IndexOf(e);
+                int subIndex = random.Next(eIndex + 1, employees.Count);
+                if (subIndex == employees.Count)
+                {
+                    break;
+                }
+                e.AddSubordinate(employees[subIndex]);
+            }
+            return employees;
         }
 
         public void AddSubordinate(EmployeeModel subordinateEmployee)
@@ -119,6 +146,15 @@ namespace PT.Models
             Subordinates.Add(subordinateEmployee);
         }
 
-        public override string ToString() => $"Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}";
+        public void RemoveAllSubordinates()
+        {
+            foreach (var sub in Subordinates)
+            {
+                sub.RemoveAllSubordinates();
+            }
+            Subordinates.Clear();
+        }
+
+        public override string ToString() => $"Id: {Id}, Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}, {Holiday}";
     }
 }
