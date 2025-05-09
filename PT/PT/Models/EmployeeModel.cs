@@ -6,17 +6,84 @@ namespace PT.Models
 {
     public class EmployeeModel
     {
-        public string Name {  get; set; }
-        public string Surname { get; set; }
-        public int Internship { get; set; }
-        public decimal Salary { get; set; }
-        public string Position { get; set; }
+        public Guid Id { get; set; }
+
+        private string _name;
+        public string Name
+        {
+            get => _name;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentNullException(nameof(Name), "Name cannot be null or empty.");
+                }
+                _name = value;
+            }
+        }
+
+        private string _surname;
+        public string Surname
+        {
+            get => _surname;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentNullException(nameof(Surname), "Surname cannot be null or empty.");
+                }
+                _surname = value;
+            }
+        }
+
+        private int _internship;
+        public int Internship
+        {
+            get => _internship;
+            set
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(Internship), "Internship cannot be negative.");
+                }
+                _internship = value;
+            }
+        }
+
+        private decimal _salary;
+        public decimal Salary
+        {
+            get => _salary;
+            set
+            {
+                if (value <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(Salary), "Salary must be positive.");
+                }
+                _salary = value;
+            }
+        }
+
+        private string _position;
+        public string Position
+        {
+            get => _position;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentNullException(nameof(Position), "Position cannot be null or empty.");
+                }
+                _position = value;
+            }
+        }
         public ObservableCollection<EmployeeModel> Subordinates { get; set; }
         public HolidayModel Holiday { get; set; }
         public string ShortToString => $"{Name} {Surname} ({Position})";
 
         public EmployeeModel(string name, string surname, int internship, decimal salary, string position)
         {
+            Id = Guid.NewGuid();
             Name = name;
             Surname = surname;
             Internship = internship;
@@ -27,27 +94,14 @@ namespace PT.Models
 
         public static EmployeeModel GenerateEmployee(string name, string surname, int internship, decimal salary, string position)
         {
-            if (string.IsNullOrWhiteSpace(name))
+            try
             {
-                throw new ArgumentNullException(nameof(name), "Name cannot be null or empty.");
+                return new EmployeeModel(name, surname, internship, salary, position);
             }
-            if (string.IsNullOrWhiteSpace(surname))
+            catch (Exception)
             {
-                throw new ArgumentNullException(nameof(surname), "Surname cannot be null or empty.");
+                throw;
             }
-            if (string.IsNullOrWhiteSpace(position))
-            {
-                throw new ArgumentNullException(nameof(position), "Position cannot be null or empty.");
-            }
-            if (internship < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(internship), "Internship cannot be negative.");
-            }
-            if (salary <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(salary), "Salary cannot be negative.");
-            }
-            return new EmployeeModel(name, surname, internship, salary, position);
         }
 
         public static List<EmployeeModel> GenerateEmployees()
