@@ -21,8 +21,8 @@
             <MenuItem Header="Aplication">
                 <MenuItem Header="Generate employees" 
                           Command="{Binding GenerateEmployeesCommand}"/>
-                <MenuItem Header="LINQ 1"
-                          Command="{Binding LinqProjectionOddIdCommand}"/>
+                <MenuItem Header="LINQ"
+                          Command="{Binding LinqCommand}"/>
                 <MenuItem Header="Version" 
                           Command="{Binding ShowVersionCommand}"/>
                 <Separator/>

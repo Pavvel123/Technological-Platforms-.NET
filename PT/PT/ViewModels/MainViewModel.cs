@@ -77,7 +77,7 @@ namespace PT.ViewModels
         public ICommand ExitCommand { get; }
         public ICommand CreateEmployeeCommand { get; }
         public ICommand DeleteEmployeeCommand { get; }
-        public ICommand LinqProjectionOddIdCommand { get; }
+        public ICommand LinqCommand { get; }
 
         public MainViewModel()
         {
@@ -88,7 +88,7 @@ namespace PT.ViewModels
             ExitCommand = new ExitCommand();
             CreateEmployeeCommand = new CreateEmployeeCommand(Company);
             DeleteEmployeeCommand = new DeleteEmployeeCommand(Company);
-            LinqProjectionOddIdCommand = new LinqProjectionOddIdCommand(Company);
+            LinqCommand = new LinqCommand(Company);
         }
     }
 }
