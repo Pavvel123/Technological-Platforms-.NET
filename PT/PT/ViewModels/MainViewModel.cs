@@ -72,20 +72,6 @@ namespace PT.ViewModels
             }
         }
 
-        private string _linqResult;
-        public string LinqResult
-        {
-            get
-            {
-                return _linqResult;
-            }
-            set
-            {
-                _linqResult = value;
-                OnPropertyChanged(nameof(LinqResult));
-            }
-        }
-
         public ICommand GenerateEmployeesCommand { get; }
         public ICommand ShowVersionCommand { get; }
         public ICommand ExitCommand { get; }
@@ -102,8 +88,7 @@ namespace PT.ViewModels
             ExitCommand = new ExitCommand();
             CreateEmployeeCommand = new CreateEmployeeCommand(Company);
             DeleteEmployeeCommand = new DeleteEmployeeCommand(Company);
-            LinqResult = "Linq result will be shown here";
-            LinqProjectionOddIdCommand = new LinqProjectionOddIdCommand(this);
+            LinqProjectionOddIdCommand = new LinqProjectionOddIdCommand(Company);
         }
     }
 }
