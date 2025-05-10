@@ -21,6 +21,8 @@
             <MenuItem Header="Aplication">
                 <MenuItem Header="Generate employees" 
                           Command="{Binding GenerateEmployeesCommand}"/>
+                <MenuItem Header="LINQ 1"
+                          Command="{Binding LinqProjectionOddIdCommand}"/>
                 <MenuItem Header="Version" 
                           Command="{Binding ShowVersionCommand}"/>
                 <Separator/>
@@ -67,6 +69,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
+                
                 <TextBlock Grid.Column="1"
                            Grid.Row="0"
                            Text="Employee Details"

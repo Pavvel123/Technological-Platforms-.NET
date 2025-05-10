@@ -1,5 +1,6 @@
 ﻿using PT.Commands;
 using PT.Commands.EmployeeCommands;
+using PT.Commands.EmployeeTreeCommands;
 using PT.Models;
 using System;
 using System.Collections.Generic;
@@ -76,16 +77,18 @@ namespace PT.ViewModels
         public ICommand ExitCommand { get; }
         public ICommand CreateEmployeeCommand { get; }
         public ICommand DeleteEmployeeCommand { get; }
+        public ICommand LinqProjectionOddIdCommand { get; }
 
         public MainViewModel()
         {
             SelectedEmployee = null;
             Company = new CompanyModel();
-            GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
+            GenerateEmployeesCommand = new GenerateEmployeesCommand(Company);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
-            CreateEmployeeCommand = new CreateEmployeeCommand(_company);
-            DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+            CreateEmployeeCommand = new CreateEmployeeCommand(Company);
+            DeleteEmployeeCommand = new DeleteEmployeeCommand(Company);
+            LinqProjectionOddIdCommand = new LinqProjectionOddIdCommand(Company);
         }
     }
 }
