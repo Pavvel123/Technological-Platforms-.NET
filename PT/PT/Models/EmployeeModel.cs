@@ -3,11 +3,14 @@ using PT.Utils;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 
 namespace PT.Models
 {
+    [Serializable]
     public class EmployeeModel
     {
+        [XmlIgnore]
         public int Id { get; set; }
 
         private string _name;
@@ -156,5 +159,12 @@ namespace PT.Models
         }
 
         public override string ToString() => $"Id: {Id}, Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}, {Holiday}";
+
+
+        public EmployeeModel()
+        {
+            Subordinates = new ObservableCollection<EmployeeModel>();
+            Holiday = new HolidayModel();
+        }
     }
 }

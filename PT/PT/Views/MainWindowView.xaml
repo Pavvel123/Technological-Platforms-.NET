@@ -25,6 +25,10 @@
                           Command="{Binding LinqCommand}"/>
                 <MenuItem Header="Version" 
                           Command="{Binding ShowVersionCommand}"/>
+                <MenuItem Header="Serialize"
+                          Command="{Binding SerializeCommand}"/>
+                <MenuItem Header="Deserialize"
+                          Command="{Binding DeserializeCommand}"/>
                 <Separator/>
                 <MenuItem Header="Exit"
                           Command="{Binding ExitCommand}"/>

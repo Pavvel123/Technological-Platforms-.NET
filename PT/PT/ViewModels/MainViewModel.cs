@@ -1,6 +1,7 @@
 ﻿using PT.Commands;
 using PT.Commands.EmployeeCommands;
 using PT.Commands.EmployeeTreeCommands;
+using PT.Commands.MenuPanelCommands;
 using PT.Models;
 using System;
 using System.Collections.Generic;
@@ -78,6 +79,8 @@ namespace PT.ViewModels
         public ICommand CreateEmployeeCommand { get; }
         public ICommand DeleteEmployeeCommand { get; }
         public ICommand LinqCommand { get; }
+        public ICommand SerializeCommand { get; }
+        public ICommand DeserializeCommand { get; }
 
         public MainViewModel()
         {
@@ -89,6 +92,8 @@ namespace PT.ViewModels
             CreateEmployeeCommand = new CreateEmployeeCommand(Company);
             DeleteEmployeeCommand = new DeleteEmployeeCommand(Company);
             LinqCommand = new LinqCommand(Company);
+            SerializeCommand = new SerializeCommand(Company);
+            DeserializeCommand = new DeserializeCommand(Company);
         }
     }
 }
