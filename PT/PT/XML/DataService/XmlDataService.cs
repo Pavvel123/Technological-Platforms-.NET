@@ -38,8 +38,8 @@ namespace PT.XML.DataService
 
                     foreach (var employee in result.Employees)
                     {
-                        employee.Id = IdGenerator.Generate();
-                        UpdateSubordinatesIds(employee);
+                        employee.Id = GetUnixTimestamp();
+                        UpdateSubordinatesIdsWithUnixTime(employee);
                     }
 
                     return result;
@@ -52,12 +52,17 @@ namespace PT.XML.DataService
             
         }
 
-        private static void UpdateSubordinatesIds(EmployeeModel employee)
+        private static int GetUnixTimestamp()
+        {
+            return (int)(DateTime.UtcNow.Subtract(new DateTime(1970, 1, 1))).TotalSeconds;
+        }
+
+        private static void UpdateSubordinatesIdsWithUnixTime(EmployeeModel employee)
         {
             foreach (var subordinate in employee.Subordinates)
             {
-                subordinate.Id = IdGenerator.Generate();
-                UpdateSubordinatesIds(subordinate);
+                subordinate.Id = GetUnixTimestamp();
+                UpdateSubordinatesIdsWithUnixTime(subordinate);
             }
         }
     }
