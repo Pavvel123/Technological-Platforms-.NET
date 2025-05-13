@@ -5,11 +5,15 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace PT.Models
 {
+    [Serializable]
     public class CompanyModel
     {
+        [XmlArray("Employees")]
+        [XmlArrayItem("Employee")]
         public ObservableCollection<EmployeeModel> Employees
         {
             get; 
@@ -20,6 +24,8 @@ namespace PT.Models
         {
             Employees = new();
         }
+
+
 
         public void AddEmployee(EmployeeModel employee)
         {

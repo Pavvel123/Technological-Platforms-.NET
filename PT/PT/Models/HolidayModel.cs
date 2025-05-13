@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 
 namespace PT.Models
 {
+    [Serializable]
     public class HolidayModel
     {
         public int PrimaryHoliday { get; set; }
@@ -37,6 +38,11 @@ namespace PT.Models
         public override string ToString()
         {
             return $"Holiday: prim: {PrimaryHoliday}, add: {AdditionalHoliday}, month: {HolidayMonth}";
+        }
+
+        public HolidayModel()
+        {
+            PrimaryHoliday = 0 ;
         }
 	}
 }
