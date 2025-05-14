@@ -81,6 +81,8 @@ namespace PT.ViewModels
         public ICommand LinqCommand { get; }
         public ICommand SerializeCommand { get; }
         public ICommand DeserializeCommand { get; }
+        public ICommand XPathCommand { get; }
+        public ICommand XhtmlCommand { get; }
 
         public MainViewModel()
         {
@@ -94,6 +96,8 @@ namespace PT.ViewModels
             LinqCommand = new LinqCommand(Company);
             SerializeCommand = new SerializeCommand(Company);
             DeserializeCommand = new DeserializeCommand(Company);
+            XPathCommand = new XPathCommand();
+            XhtmlCommand = new XhtmlCommand();
         }
     }
 }

@@ -29,6 +29,10 @@
                           Command="{Binding SerializeCommand}"/>
                 <MenuItem Header="Deserialize"
                           Command="{Binding DeserializeCommand}"/>
+                <MenuItem Header="XPath"
+                          Command="{Binding XPathCommand}"/>
+                <MenuItem Header="XHTML"
+                          Command="{Binding XhtmlCommand}"/>
                 <Separator/>
                 <MenuItem Header="Exit"
                           Command="{Binding ExitCommand}"/>
