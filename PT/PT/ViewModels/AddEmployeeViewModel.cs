@@ -1,4 +1,5 @@
 ﻿using PT.Commands.NewEmployeeFormCommands;
+using PT.Enums;
 using PT.Models;
 using System;
 using System.Collections.Generic;
@@ -77,15 +78,48 @@ namespace PT.ViewModels
             }
         }
 
+        private int _primaryHolidays;
+        public int PrimaryHolidays
+        {
+            get => _primaryHolidays;
+            set
+            {
+                _primaryHolidays = value;
+                OnPropertyChanged(nameof(PrimaryHolidays));
+            }
+        }
+
+        private int _additionalHolidays;
+        public int AdditionalHolidays
+        {
+            get => _additionalHolidays;
+            set
+            {
+                _additionalHolidays = value;
+                OnPropertyChanged(nameof(AdditionalHolidays));
+            }
+        }
+
+        private Month _holidayMonth;
+        public Month HolidayMonth
+        {
+            get => _holidayMonth;
+            set
+            {
+                _holidayMonth = value;
+                OnPropertyChanged(nameof(HolidayMonth));
+            }
+        }
+
         public ICommand ConfirmAddingEmployeeCommand { get; }
         public ICommand CancelAddingEmployeeCommand { get; }
 
         public Action CloseAction { get; set; }
 
-        public AddEmployeeViewModel(EmployeeModel supervisorEmployee)
+        public AddEmployeeViewModel(CompanyModel company, EmployeeModel supervisorEmployee)
         {
             SupervisorEmployee = supervisorEmployee;
-            ConfirmAddingEmployeeCommand = new ConfirmAddingEmployeeCommand(this);
+            ConfirmAddingEmployeeCommand = new ConfirmAddingEmployeeCommand(company, this);
         }
     }
 }

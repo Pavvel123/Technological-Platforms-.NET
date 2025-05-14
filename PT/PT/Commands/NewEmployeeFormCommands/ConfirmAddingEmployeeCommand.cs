@@ -12,9 +12,11 @@ namespace PT.Commands.NewEmployeeFormCommands
     public class ConfirmAddingEmployeeCommand : BaseCommand
     {
         private readonly AddEmployeeViewModel _addEmployeeViewModel;
+        private readonly CompanyModel _company;
 
-        public ConfirmAddingEmployeeCommand(AddEmployeeViewModel addEmployeeViewModel)
+        public ConfirmAddingEmployeeCommand(CompanyModel company, AddEmployeeViewModel addEmployeeViewModel)
         {
+            _company = company;
             _addEmployeeViewModel = addEmployeeViewModel;
         }
 
@@ -27,9 +29,13 @@ namespace PT.Commands.NewEmployeeFormCommands
                     _addEmployeeViewModel.Surname,
                     _addEmployeeViewModel.Internship,
                     _addEmployeeViewModel.Salary,
-                    _addEmployeeViewModel.Position
+                    _addEmployeeViewModel.Position,
+                    _addEmployeeViewModel.PrimaryHolidays,
+                    _addEmployeeViewModel.AdditionalHolidays,
+                    _addEmployeeViewModel.HolidayMonth
                 );
                 _addEmployeeViewModel.SupervisorEmployee.AddSubordinate(newEmployee);
+                _company.AddEmployee(newEmployee);
                 _addEmployeeViewModel.CloseAction();
             }
             catch (ArgumentException e)

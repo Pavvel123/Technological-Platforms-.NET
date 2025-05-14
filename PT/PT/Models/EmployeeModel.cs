@@ -1,62 +1,147 @@
-﻿using System.Collections.ObjectModel;
+﻿using PT.Enums;
+using PT.Utils;
+using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.Runtime.CompilerServices;
+using System.Xml.Serialization;
 
 namespace PT.Models
 {
+    [Serializable]
     public class EmployeeModel
     {
-        public string Name {  get; set; }
-        public string Surname { get; set; }
-        public int Internship { get; set; }
-        public decimal Salary { get; set; }
-        public string Position { get; set; }
-        public ObservableCollection<EmployeeModel> Subordinates { get; set; }
-        public string ShortToString => $"{Name} {Surname} ({Position})";
+        [XmlIgnore]
+        public int Id { get; set; }
 
-        public EmployeeModel(string name, string surname, int internship, decimal salary, string position)
+        private string _name;
+        public string Name
         {
+            get => _name;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentNullException(nameof(Name), "Name cannot be null or empty.");
+                }
+                _name = value;
+            }
+        }
+
+        private string _surname;
+        public string Surname
+        {
+            get => _surname;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentNullException(nameof(Surname), "Surname cannot be null or empty.");
+                }
+                _surname = value;
+            }
+        }
+
+        private int _internship;
+        public int Internship
+        {
+            get => _internship;
+            set
+            {
+                if (value < 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(Internship), "Internship cannot be negative.");
+                }
+                _internship = value;
+            }
+        }
+
+        private decimal _salary;
+        public decimal Salary
+        {
+            get => _salary;
+            set
+            {
+                if (value <= 0)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(Salary), "Salary must be positive.");
+                }
+                _salary = value;
+            }
+        }
+
+        private string _position;
+        public string Position
+        {
+            get => _position;
+            set
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                {
+                    throw new ArgumentNullException(nameof(Position), "Position cannot be null or empty.");
+                }
+                _position = value;
+            }
+        }
+        public ObservableCollection<EmployeeModel> Subordinates { get; set; }
+        public HolidayModel Holiday { get; set; }
+        public string ShortToString => $"{Id}. {Name} {Surname} ({Position})";
+
+        public EmployeeModel(string name, string surname, int internship, decimal salary, string position, int primaryHoliday, int additionalHoliday, Month holidayMonth)
+        {
+            Id = IdGenerator.Generate();
             Name = name;
             Surname = surname;
             Internship = internship;
             Salary = salary;
             Position = position;
             Subordinates = new ObservableCollection<EmployeeModel>();
+            Holiday = new HolidayModel(primaryHoliday, additionalHoliday, holidayMonth);
         }
 
-        public static EmployeeModel GenerateEmployee(string name, string surname, int internship, decimal salary, string position)
+        public static EmployeeModel GenerateEmployee(string name, string surname, int internship, decimal salary, string position, int primaryHoliday, int additionalHoliday, Month holidayMonth)
         {
-            if (string.IsNullOrWhiteSpace(name))
+            try
             {
-                throw new ArgumentNullException(nameof(name), "Name cannot be null or empty.");
+                return new EmployeeModel(name, surname, internship, salary, position, primaryHoliday, additionalHoliday, holidayMonth);
             }
-            if (string.IsNullOrWhiteSpace(surname))
+            catch (Exception)
             {
-                throw new ArgumentNullException(nameof(surname), "Surname cannot be null or empty.");
+                throw;
             }
-            if (string.IsNullOrWhiteSpace(position))
-            {
-                throw new ArgumentNullException(nameof(position), "Position cannot be null or empty.");
-            }
-            if (internship < 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(internship), "Internship cannot be negative.");
-            }
-            if (salary <= 0)
-            {
-                throw new ArgumentOutOfRangeException(nameof(salary), "Salary cannot be negative.");
-            }
-            return new EmployeeModel(name, surname, internship, salary, position);
         }
 
-        public static List<EmployeeModel> GenerateEmployees()
+        public static List<EmployeeModel> GenerateEmployees(int count)
         {
-            EmployeeModel e1 = GenerateEmployee("Jan", "Kowalski", 10, 25000m, "CEO");
-            EmployeeModel e2 = GenerateEmployee("Anna", "Nowak", 5, 15000m, "Manager");
-            EmployeeModel e3 = GenerateEmployee("Piotr", "Wiśniewski", 3, 10000m, "Developer");
-            e1.AddSubordinate(e2);
-            e2.AddSubordinate(e3);
-            return new List<EmployeeModel> {e1};
+            List<EmployeeModel> employees = new List<EmployeeModel>();
+            NameGenerator nameGenerator = new NameGenerator();
+            SurnameGenerator surnameGenerator = new SurnameGenerator();
+            PositionGenerator positionGenerator = new PositionGenerator();
+            Random random = new Random();
+            for (int i = 0; i < count; i++)
+            {
+                string name = nameGenerator.Generate();
+                string surname = surnameGenerator.Generate();
+                int internship = random.Next(0, 15);
+                decimal salary = random.Next(5000, 20000);
+                string position = positionGenerator.Generate();
+                int primaryHoliday = random.Next(1, 21);
+                int additionalHoliday = random.Next(1, 11);
+                Month holidayMonth = (Month)random.Next(1, 13);
+                EmployeeModel employee = GenerateEmployee(name, surname, internship, salary, position, primaryHoliday, additionalHoliday, holidayMonth);
+                employees.Add(employee);
+            }
+
+            foreach (var e in employees)
+            {
+                int eIndex = employees.IndexOf(e);
+                int subIndex = random.Next(eIndex + 1, employees.Count);
+                if (subIndex == employees.Count)
+                {
+                    break;
+                }
+                e.AddSubordinate(employees[subIndex]);
+            }
+            return employees;
         }
 
         public void AddSubordinate(EmployeeModel subordinateEmployee)
@@ -64,6 +149,22 @@ namespace PT.Models
             Subordinates.Add(subordinateEmployee);
         }
 
-        public override string ToString() => $"Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}";
+        public void RemoveAllSubordinates()
+        {
+            foreach (var sub in Subordinates)
+            {
+                sub.RemoveAllSubordinates();
+            }
+            Subordinates.Clear();
+        }
+
+        public override string ToString() => $"Id: {Id}, Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}, {Holiday}";
+
+
+        public EmployeeModel()
+        {
+            Subordinates = new ObservableCollection<EmployeeModel>();
+            Holiday = new HolidayModel();
+        }
     }
 }

@@ -1,5 +1,7 @@
 ﻿using PT.Commands;
 using PT.Commands.EmployeeCommands;
+using PT.Commands.EmployeeTreeCommands;
+using PT.Commands.MenuPanelCommands;
 using PT.Models;
 using System;
 using System.Collections.Generic;
@@ -47,10 +49,7 @@ namespace PT.ViewModels
                     
                     SelectedEmployee.Subordinates.CollectionChanged += (s, e) =>
                     {
-                        if (e.NewItems != null)
-                        {
-                            RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
-                        }
+                        RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
                     };
                 }
                 else
@@ -79,16 +78,26 @@ namespace PT.ViewModels
         public ICommand ExitCommand { get; }
         public ICommand CreateEmployeeCommand { get; }
         public ICommand DeleteEmployeeCommand { get; }
+        public ICommand LinqCommand { get; }
+        public ICommand SerializeCommand { get; }
+        public ICommand DeserializeCommand { get; }
+        public ICommand XPathCommand { get; }
+        public ICommand XhtmlCommand { get; }
 
         public MainViewModel()
         {
             SelectedEmployee = null;
             Company = new CompanyModel();
-            GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
+            GenerateEmployeesCommand = new GenerateEmployeesCommand(Company);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
-            CreateEmployeeCommand = new CreateEmployeeCommand();
-            DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+            CreateEmployeeCommand = new CreateEmployeeCommand(Company);
+            DeleteEmployeeCommand = new DeleteEmployeeCommand(Company);
+            LinqCommand = new LinqCommand(Company);
+            SerializeCommand = new SerializeCommand(Company);
+            DeserializeCommand = new DeserializeCommand(Company);
+            XPathCommand = new XPathCommand();
+            XhtmlCommand = new XhtmlCommand(Company);
         }
     }
 }

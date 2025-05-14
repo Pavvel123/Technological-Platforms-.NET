@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         Title="Platformy Technologiczne" 
         Height="450" 
-        Width="800">
+        Width="1400">
 
     <Window.DataContext>
         <vm:MainViewModel />
@@ -21,8 +21,18 @@
             <MenuItem Header="Aplication">
                 <MenuItem Header="Generate employees" 
                           Command="{Binding GenerateEmployeesCommand}"/>
+                <MenuItem Header="LINQ"
+                          Command="{Binding LinqCommand}"/>
                 <MenuItem Header="Version" 
                           Command="{Binding ShowVersionCommand}"/>
+                <MenuItem Header="Serialize"
+                          Command="{Binding SerializeCommand}"/>
+                <MenuItem Header="Deserialize"
+                          Command="{Binding DeserializeCommand}"/>
+                <MenuItem Header="XPath"
+                          Command="{Binding XPathCommand}"/>
+                <MenuItem Header="XHTML"
+                          Command="{Binding XhtmlCommand}"/>
                 <Separator/>
                 <MenuItem Header="Exit"
                           Command="{Binding ExitCommand}"/>
@@ -43,12 +53,7 @@
                     <HierarchicalDataTemplate DataType="{x:Type models:EmployeeModel}" 
                                               ItemsSource="{Binding Subordinates}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding Name}"/>
-                            <TextBlock Text=" "/>
-                            <TextBlock Text="{Binding Surname}"/>
-                            <TextBlock Text=" ("/>
-                            <TextBlock Text="{Binding Position}"/>
-                            <TextBlock Text=")"/>
+                            <TextBlock Text="{Binding ShortToString}"/>
                         </StackPanel>
                     </HierarchicalDataTemplate>
                 </TreeView.ItemTemplate>
@@ -72,6 +77,7 @@
                     <RowDefinition Height="Auto"/>
                     <RowDefinition Height="*"/>
                 </Grid.RowDefinitions>
+                
                 <TextBlock Grid.Column="1"
                            Grid.Row="0"
                            Text="Employee Details"

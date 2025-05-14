@@ -11,16 +11,17 @@ namespace PT.Commands.EmployeeCommands
 {
     public class CreateEmployeeCommand : BaseCommand
     {
-        public CreateEmployeeCommand()
+        private readonly CompanyModel _company;
+        public CreateEmployeeCommand(CompanyModel company)
         {
-
+            _company = company;
         }
 
         public override void Execute(object parameter)
         {
             if (parameter is EmployeeModel selectedEmployee)
             {
-                var dialog = new AddEmployeeView(selectedEmployee);
+                var dialog = new AddEmployeeView(_company, selectedEmployee);
                 dialog.ShowDialog();
             }
         }

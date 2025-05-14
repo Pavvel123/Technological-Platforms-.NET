@@ -5,11 +5,15 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
 
 namespace PT.Models
 {
+    [Serializable]
     public class CompanyModel
     {
+        [XmlArray("Employees")]
+        [XmlArrayItem("Employee")]
         public ObservableCollection<EmployeeModel> Employees
         {
             get; 
@@ -21,45 +25,34 @@ namespace PT.Models
             Employees = new();
         }
 
+
+
         public void AddEmployee(EmployeeModel employee)
         {
             Employees.Add(employee);
         }
 
-        public void RemoveEmployee(EmployeeModel employee)
+        private void CollectSubordinates(EmployeeModel manager, List<EmployeeModel> collection)
         {
-            // Recursive function to remove an employee from the hierarchy
-            bool RemoveEmployeeFromHierarchy(EmployeeModel current, EmployeeModel toRemove)
+            foreach (var sub in manager.Subordinates)
             {
-                if (current.Subordinates.Contains(toRemove))
-                {
-                    current.Subordinates.Remove(toRemove);
-                    return true;
-                }
-
-                foreach (var subordinate in current.Subordinates)
-                {
-                    if (RemoveEmployeeFromHierarchy(subordinate, toRemove))
-                    {
-                        return true;
-                    }
-                }
-
-                return false;
+                collection.Add(sub);
+                CollectSubordinates(sub, collection);
             }
-
-            if (Employees.Contains(employee))
+        }
+        public void RemoveEmployee(EmployeeModel toRemove)
+        {
+            var allToRemove = new List<EmployeeModel>();
+            CollectSubordinates(toRemove, allToRemove);
+            allToRemove.Add(toRemove);
+            foreach (var emp in allToRemove)
             {
-                Employees.Remove(employee);
-                return;
-            }
-
-            foreach (var e in Employees)
-            {
-                if (RemoveEmployeeFromHierarchy(e, employee))
+                var manager = Employees.FirstOrDefault(e => e.Subordinates.Contains(emp));
+                if (manager != null)
                 {
-                    return;
+                    manager.Subordinates.Remove(emp);
                 }
+                Employees.Remove(emp);
             }
         }
 
