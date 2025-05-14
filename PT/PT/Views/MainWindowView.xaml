@@ -21,10 +21,15 @@
             <MenuItem Header="Aplication">
                 <MenuItem Header="Generate employees" 
                           Command="{Binding GenerateEmployeesCommand}"/>
-                <MenuItem Header="LINQ"
-                          Command="{Binding LinqCommand}"/>
                 <MenuItem Header="Version" 
                           Command="{Binding ShowVersionCommand}"/>
+                <Separator/>
+                <MenuItem Header="Exit"
+                          Command="{Binding ExitCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Lab 8">
+                <MenuItem Header="LINQ"
+                          Command="{Binding LinqCommand}"/>
                 <MenuItem Header="Serialize"
                           Command="{Binding SerializeCommand}"/>
                 <MenuItem Header="Deserialize"
@@ -33,9 +38,10 @@
                           Command="{Binding XPathCommand}"/>
                 <MenuItem Header="XHTML"
                           Command="{Binding XhtmlCommand}"/>
-                <Separator/>
-                <MenuItem Header="Exit"
-                          Command="{Binding ExitCommand}"/>
+            </MenuItem>
+            <MenuItem Header="Lab9">
+                <MenuItem Header="DataGrid"
+                          Command="{Binding ShowDataGridCommand}"/>
             </MenuItem>
         </Menu>
 

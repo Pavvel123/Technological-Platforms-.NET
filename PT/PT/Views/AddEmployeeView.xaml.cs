@@ -21,15 +21,15 @@ namespace PT.Views
     /// </summary>
     public partial class AddEmployeeView : Window
     {
-        public EmployeeModel NewEmployee { get; private set; }
-
         public AddEmployeeView(CompanyModel company, EmployeeModel supervisorEmployee)
         {
             InitializeComponent();
             AddEmployeeViewModel vm = new AddEmployeeViewModel(company, supervisorEmployee);
             DataContext = vm;
             if (vm.CloseAction == null)
+            {
                 vm.CloseAction = new Action(this.Close);
+            }
         }
 
         private void CancelButton_Click(object sender, RoutedEventArgs e)

@@ -21,10 +21,7 @@ namespace PT.ViewModels
 
         public CompanyModel Company
         {
-            get
-            {
-                return _company;
-            }
+            get => _company;
             set
             {
                 _company = value;
@@ -35,10 +32,7 @@ namespace PT.ViewModels
         private EmployeeModel? _selectedEmployee;
         public EmployeeModel? SelectedEmployee
         {
-            get
-            {
-                return _selectedEmployee;
-            }
+            get => _selectedEmployee;
             set
             {
                 _selectedEmployee = value;
@@ -62,10 +56,7 @@ namespace PT.ViewModels
         private string? _recursiveEmployeeTree;
         public string? RecursiveEmployeeTree
         {
-            get
-            {
-                return _recursiveEmployeeTree;
-            }
+            get => _recursiveEmployeeTree;
             set
             {
                 _recursiveEmployeeTree = value;
@@ -83,21 +74,24 @@ namespace PT.ViewModels
         public ICommand DeserializeCommand { get; }
         public ICommand XPathCommand { get; }
         public ICommand XhtmlCommand { get; }
+        public ICommand ShowDataGridCommand { get; }
+
 
         public MainViewModel()
         {
             SelectedEmployee = null;
-            Company = new CompanyModel();
-            GenerateEmployeesCommand = new GenerateEmployeesCommand(Company);
+            _company = new CompanyModel();
+            GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
-            CreateEmployeeCommand = new CreateEmployeeCommand(Company);
-            DeleteEmployeeCommand = new DeleteEmployeeCommand(Company);
-            LinqCommand = new LinqCommand(Company);
-            SerializeCommand = new SerializeCommand(Company);
-            DeserializeCommand = new DeserializeCommand(Company);
+            CreateEmployeeCommand = new CreateEmployeeCommand(_company);
+            DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+            LinqCommand = new LinqCommand(_company);
+            SerializeCommand = new SerializeCommand(_company);
+            DeserializeCommand = new DeserializeCommand(_company);
             XPathCommand = new XPathCommand();
-            XhtmlCommand = new XhtmlCommand(Company);
+            XhtmlCommand = new XhtmlCommand(_company);
+            ShowDataGridCommand = new ShowDataGridCommand(_company.Employees);
         }
     }
 }

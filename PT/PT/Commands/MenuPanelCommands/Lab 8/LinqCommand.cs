@@ -28,7 +28,7 @@ namespace PT.Commands.EmployeeTreeCommands
 
             foreach (var item in query2)
             {
-                Trace.WriteLine($"Group: {item.UPPERCASE}, average SUM_OF: {item.AverageSum:F2}");
+                Console.WriteLine($"Group: {item.UPPERCASE}, average SUM_OF: {item.AverageSum:F2}");
             }
         }
     }
