@@ -97,7 +97,7 @@ namespace PT.ViewModels
             SerializeCommand = new SerializeCommand(Company);
             DeserializeCommand = new DeserializeCommand(Company);
             XPathCommand = new XPathCommand();
-            XhtmlCommand = new XhtmlCommand();
+            XhtmlCommand = new XhtmlCommand(Company);
         }
     }
 }
