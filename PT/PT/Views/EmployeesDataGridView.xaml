@@ -11,12 +11,26 @@
         Height="450"
         Width="800">
 
-    <Grid>
+    <DockPanel>
+        
+        <DockPanel DockPanel.Dock="Top">
+            <TextBlock 
+                   Margin="5"
+                   Text="Search: "
+                   HorizontalAlignment="Center" />
+            <TextBox DockPanel.Dock="Top"
+                 Margin="5"
+                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left" />
+        </DockPanel>
+
         <DataGrid x:Name="EmployeesDataGrid"
                   AutoGenerateColumns="False"
                   BeginningEdit="EmployeesDataGrid_BeginningEdit"
                   CellEditEnding="DataGrid_CellEditEnding"
-                  ItemsSource="{Binding Company.Employees}"
+                  ItemsSource="{Binding EmployeesView}"
                   SelectedItem="{Binding SelectedEmployee}">
             <DataGrid.Columns>
                 <DataGridTextColumn Header="ID"
@@ -49,5 +63,5 @@
                 </ContextMenu>
             </DataGrid.ContextMenu>
         </DataGrid>
-    </Grid>
+    </DockPanel>
 </Window>
