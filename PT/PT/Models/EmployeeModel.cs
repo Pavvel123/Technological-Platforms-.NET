@@ -10,8 +10,17 @@ namespace PT.Models
     [Serializable]
     public class EmployeeModel
     {
+
+        private int _id;
         [XmlIgnore]
-        public int Id { get; set; }
+        public int Id 
+        {
+            get => _id;
+            set
+            {
+                _id = value;
+            }
+        }
 
         private string _name;
         public string Name
@@ -70,6 +79,7 @@ namespace PT.Models
         }
 
         private string _position;
+
         public string Position
         {
             get => _position;
@@ -84,16 +94,15 @@ namespace PT.Models
         }
         public ObservableCollection<EmployeeModel> Subordinates { get; set; }
         public HolidayModel Holiday { get; set; }
-        public string ShortToString => $"{Id}. {Name} {Surname} ({Position})";
 
         public EmployeeModel(string name, string surname, int internship, decimal salary, string position, int primaryHoliday, int additionalHoliday, Month holidayMonth)
         {
-            Id = IdGenerator.Generate();
-            Name = name;
-            Surname = surname;
-            Internship = internship;
-            Salary = salary;
-            Position = position;
+            _id = IdGenerator.Generate();
+            _name = name;
+            _surname = surname;
+            _internship = internship;
+            _salary = salary;
+            _position = position;
             Subordinates = new ObservableCollection<EmployeeModel>();
             Holiday = new HolidayModel(primaryHoliday, additionalHoliday, holidayMonth);
         }
@@ -158,13 +167,6 @@ namespace PT.Models
             Subordinates.Clear();
         }
 
-        public override string ToString() => $"Id: {Id}, Name: {Name} {Surname}, Position: {Position}, Internship: {Internship}, Salary: {Salary}, {Holiday}";
-
-
-        public EmployeeModel()
-        {
-            Subordinates = new ObservableCollection<EmployeeModel>();
-            Holiday = new HolidayModel();
-        }
+        public override string ToString() => $"Id: {_id}, Name: {_name} {_surname}, Position: {_position}, Internship: {_internship}, Salary: {_salary}, {Holiday}";
     }
 }

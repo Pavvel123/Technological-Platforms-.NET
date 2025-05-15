@@ -1,0 +1,53 @@
+﻿<Window x:Class="PT.Views.EmployeesDataGridView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PT.Views"
+        xmlns:vm="clr-namespace:PT.ViewModels"
+        xmlns:models="clr-namespace:PT.Models"
+        mc:Ignorable="d"
+        Title="EmployeesDataGridView"
+        Height="450"
+        Width="800">
+
+    <Grid>
+        <DataGrid x:Name="EmployeesDataGrid"
+                  AutoGenerateColumns="False"
+                  BeginningEdit="EmployeesDataGrid_BeginningEdit"
+                  CellEditEnding="DataGrid_CellEditEnding"
+                  ItemsSource="{Binding Company.Employees}"
+                  SelectedItem="{Binding SelectedEmployee}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Name"
+                                    Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Surname"
+                                    Binding="{Binding Surname}"/>
+                <DataGridTextColumn Header="Position"
+                                    Binding="{Binding Position}"/>
+                <DataGridTextColumn Header="Salary"
+                                    Binding="{Binding Salary}"/>
+                <DataGridTextColumn Header="Internship"
+                                    Binding="{Binding Internship}"/>
+                <DataGridTextColumn Header="Primary holiday"
+                                    Binding="{Binding Holiday.PrimaryHoliday}"/>
+                <DataGridTextColumn Header="Additional holiday"
+                                    Binding="{Binding Holiday.AdditionalHoliday}"/>
+                <DataGridTextColumn Header="Holiday month"
+                                    Binding="{Binding Holiday.HolidayMonth}"/>
+            </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Add Employee"
+                              Command="{Binding CreateEmployeeCommand}"
+                              CommandParameter="{Binding SelectedEmployee}"/>
+                    <MenuItem Header="Remove Employee"
+                              Command="{Binding DeleteEmployeeCommand}"
+                              CommandParameter="{Binding SelectedEmployee}"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+    </Grid>
+</Window>

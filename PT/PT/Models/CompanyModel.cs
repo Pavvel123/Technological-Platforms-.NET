@@ -1,4 +1,5 @@
-﻿using PT.Views;
+﻿using PT.Enums;
+using PT.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -24,8 +25,6 @@ namespace PT.Models
         {
             Employees = new();
         }
-
-
 
         public void AddEmployee(EmployeeModel employee)
         {
