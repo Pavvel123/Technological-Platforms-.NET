@@ -37,8 +37,10 @@
         <TextBlock Grid.Row="0"
                    DataContext="{Binding SupervisorEmployee}">
             <TextBlock.Text>
-                <MultiBinding StringFormat="Add subordinate for: {0}">
-                    <Binding Path="ShortToString" />
+                <MultiBinding StringFormat="Add subordinate for: {0} {1} ({2})">
+                    <Binding Path="Name" />
+                    <Binding Path="Surname" />
+                    <Binding Path="Position" />
                 </MultiBinding>
             </TextBlock.Text>
         </TextBlock>

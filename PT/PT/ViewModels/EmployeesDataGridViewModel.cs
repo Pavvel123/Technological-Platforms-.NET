@@ -1,29 +1,65 @@
-﻿using PT.Models;
+﻿using PT.Commands.EmployeeCommands;
+using PT.Commands.EmployeeTreeCommands;
+using PT.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Windows.Controls;
+using System.Windows.Input;
 
 namespace PT.ViewModels
 {
     public class EmployeesDataGridViewModel : BaseViewModel
     {
-		private ObservableCollection<EmployeeModel> _employees;
-		public ObservableCollection<EmployeeModel> Employees
+		private CompanyModel _company;
+		public CompanyModel Company
         {
-			get => _employees;
+			get => _company;
 			set 
 			{
-				_employees = value;
-				OnPropertyChanged(nameof(Employees));
+				_company = value;
+				OnPropertyChanged(nameof(Company));
 			}
 		}
 
-		public EmployeesDataGridViewModel(ObservableCollection<EmployeeModel> employees)
+		private EmployeeModel? _selectedEmployee;
+		public EmployeeModel? SelectedEmployee
         {
-            _employees = employees;
+            get => _selectedEmployee;
+            set
+            {
+                _selectedEmployee = value;
+                OnPropertyChanged(nameof(SelectedEmployee));
+            }
         }
-	}
+
+        public ICommand CreateEmployeeCommand { get; }
+        public ICommand DeleteEmployeeCommand { get; }
+
+		public EmployeesDataGridViewModel(CompanyModel company)
+        {
+            _company = company;
+            _company.Employees.CollectionChanged += (s, e) =>
+            {
+                OnPropertyChanged(nameof(Company));
+            };
+            CreateEmployeeCommand = new CreateEmployeeCommand(_company);
+            DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+        }
+
+        public void DODO()
+        {
+
+        }
+
+        public delegate void CellEditEndingEventHandler(object sender, DataGridCellEditEndingEventArgs e);
+        public event CellEditEndingEventHandler CellEditEnding;
+        protected virtual void OnCellEditEnding(DataGridCellEditEndingEventArgs e)
+        {
+            CellEditEnding?.Invoke(this, e);
+        }
+    }
 }

@@ -18,7 +18,7 @@
     <DockPanel>
 
         <Menu DockPanel.Dock="Top">
-            <MenuItem Header="Aplication">
+            <MenuItem Header="Application">
                 <MenuItem Header="Generate employees" 
                           Command="{Binding GenerateEmployeesCommand}"/>
                 <MenuItem Header="Version" 
@@ -59,7 +59,14 @@
                     <HierarchicalDataTemplate DataType="{x:Type models:EmployeeModel}" 
                                               ItemsSource="{Binding Subordinates}">
                         <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="{Binding ShortToString}"/>
+                            <TextBlock Text="{Binding Id}"/>
+                            <TextBlock Text=". "/>
+                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock Text=" "/>
+                            <TextBlock Text="{Binding Surname}"/>
+                            <TextBlock Text=" ("/>
+                            <TextBlock Text="{Binding Position}"/>
+                            <TextBlock Text=")"/>
                         </StackPanel>
                     </HierarchicalDataTemplate>
                 </TreeView.ItemTemplate>

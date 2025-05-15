@@ -12,6 +12,42 @@
         Width="800">
 
     <Grid>
-        <DataGrid ItemsSource="{Binding Employees}" />
+        <DataGrid x:Name="EmployeesDataGrid"
+                  AutoGenerateColumns="False"
+                  BeginningEdit="EmployeesDataGrid_BeginningEdit"
+                  CellEditEnding="DataGrid_CellEditEnding"
+                  ItemsSource="{Binding Company.Employees}"
+                  SelectedItem="{Binding SelectedEmployee}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Name"
+                                    Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Surname"
+                                    Binding="{Binding Surname}"/>
+                <DataGridTextColumn Header="Position"
+                                    Binding="{Binding Position}"/>
+                <DataGridTextColumn Header="Salary"
+                                    Binding="{Binding Salary}"/>
+                <DataGridTextColumn Header="Internship"
+                                    Binding="{Binding Internship}"/>
+                <DataGridTextColumn Header="Primary holiday"
+                                    Binding="{Binding Holiday.PrimaryHoliday}"/>
+                <DataGridTextColumn Header="Additional holiday"
+                                    Binding="{Binding Holiday.AdditionalHoliday}"/>
+                <DataGridTextColumn Header="Holiday month"
+                                    Binding="{Binding Holiday.HolidayMonth}"/>
+            </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Add Employee"
+                              Command="{Binding CreateEmployeeCommand}"
+                              CommandParameter="{Binding SelectedEmployee}"/>
+                    <MenuItem Header="Remove Employee"
+                              Command="{Binding DeleteEmployeeCommand}"
+                              CommandParameter="{Binding SelectedEmployee}"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
     </Grid>
 </Window>

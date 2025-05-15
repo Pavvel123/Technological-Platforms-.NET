@@ -40,11 +40,6 @@ namespace PT.ViewModels
                 if (SelectedEmployee != null)
                 {
                     RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
-                    
-                    SelectedEmployee.Subordinates.CollectionChanged += (s, e) =>
-                    {
-                        RecursiveEmployeeTree = _company.RecursiveEmployeesToString(SelectedEmployee);
-                    };
                 }
                 else
                 {
@@ -81,6 +76,10 @@ namespace PT.ViewModels
         {
             SelectedEmployee = null;
             _company = new CompanyModel();
+            _company.Employees.CollectionChanged += (s, e) =>
+            {
+                OnPropertyChanged(nameof(Company));
+            };
             GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
@@ -91,7 +90,7 @@ namespace PT.ViewModels
             DeserializeCommand = new DeserializeCommand(_company);
             XPathCommand = new XPathCommand();
             XhtmlCommand = new XhtmlCommand(_company);
-            ShowDataGridCommand = new ShowDataGridCommand(_company.Employees);
+            ShowDataGridCommand = new ShowDataGridCommand(_company);
         }
     }
 }

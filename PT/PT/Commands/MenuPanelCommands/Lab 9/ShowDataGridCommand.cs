@@ -12,16 +12,16 @@ namespace PT.Commands.MenuPanelCommands
 {
     public class ShowDataGridCommand : BaseCommand
     {
-        private readonly ObservableCollection<EmployeeModel> _employees;
+        private readonly CompanyModel _company;
 
-        public ShowDataGridCommand(ObservableCollection<EmployeeModel> employees)
+        public ShowDataGridCommand(CompanyModel company)
         {
-            _employees = employees;
+            _company = company;
         }
 
         public override void Execute(object parameter)
         {
-            var dialog = new EmployeesDataGridView(_employees);
+            var dialog = new EmployeesDataGridView(_company);
             dialog.ShowDialog();
         }
     }
