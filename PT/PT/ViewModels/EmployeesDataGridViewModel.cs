@@ -4,10 +4,12 @@ using PT.Models;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Controls;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace PT.ViewModels
@@ -22,8 +24,14 @@ namespace PT.ViewModels
 			{
 				_company = value;
 				OnPropertyChanged(nameof(Company));
-			}
+            }
 		}
+
+        private ICollectionView _employeesView;
+        public ICollectionView EmployeesView
+        {
+            get => _employeesView;
+        }
 
 		private EmployeeModel? _selectedEmployee;
 		public EmployeeModel? SelectedEmployee
@@ -33,6 +41,23 @@ namespace PT.ViewModels
             {
                 _selectedEmployee = value;
                 OnPropertyChanged(nameof(SelectedEmployee));
+            }
+        }
+
+        private string _searchText;
+
+        public string SearchText
+        {
+            get => _searchText;
+            set
+            {
+                if (_searchText == value)
+                {
+                    return;
+                }
+                _searchText = value;
+                OnPropertyChanged(nameof(SearchText));
+                _employeesView.Refresh();
             }
         }
 
@@ -48,18 +73,25 @@ namespace PT.ViewModels
             };
             CreateEmployeeCommand = new CreateEmployeeCommand(_company);
             DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+            _searchText = "";
+            _employeesView = CollectionViewSource.GetDefaultView(_company.Employees);
+            _employeesView.Filter = FilterEmployees;
         }
 
-        public void DODO()
+        private bool FilterEmployees(object obj)
         {
-
-        }
-
-        public delegate void CellEditEndingEventHandler(object sender, DataGridCellEditEndingEventArgs e);
-        public event CellEditEndingEventHandler CellEditEnding;
-        protected virtual void OnCellEditEnding(DataGridCellEditEndingEventArgs e)
-        {
-            CellEditEnding?.Invoke(this, e);
+            if (obj is EmployeeModel employee)
+            {
+                return employee.Name.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Surname.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Position.Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Salary.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Internship.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Holiday.PrimaryHoliday.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Holiday.AdditionalHoliday.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
+                       employee.Holiday.HolidayMonth.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase);
+            }
+            return false;
         }
     }
 }

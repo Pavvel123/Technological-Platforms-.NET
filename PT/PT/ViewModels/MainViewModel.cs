@@ -81,6 +81,7 @@ namespace PT.ViewModels
                 OnPropertyChanged(nameof(Company));
             };
             GenerateEmployeesCommand = new GenerateEmployeesCommand(_company);
+            GenerateEmployeesCommand.Execute(null);
             ShowVersionCommand = new ShowVersionCommand();
             ExitCommand = new ExitCommand();
             CreateEmployeeCommand = new CreateEmployeeCommand(_company);
