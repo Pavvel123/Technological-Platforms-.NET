@@ -43,5 +43,22 @@ namespace PT.Utils.Lab_9
             OnPropertyChanged(new PropertyChangedEventArgs("Item[]"));
             OnCollectionChanged(new System.Collections.Specialized.NotifyCollectionChangedEventArgs(System.Collections.Specialized.NotifyCollectionChangedAction.Reset));
         }
+
+        public IEnumerable<T> Find<K>(Expression<Func<T, K>> expression, K value)
+        {
+            var property = (expression.Body as MemberExpression)?.Member as PropertyInfo;
+            if (property == null)
+                throw new ArgumentException("Invalid property expression");
+
+            if (property.PropertyType != typeof(string) && property.PropertyType != typeof(int))
+                throw new ArgumentException("Search is only supported for string or int properties");
+
+            return this.Where(item =>
+            {
+                var propertyValue = property.GetValue(item);
+                return propertyValue != null && propertyValue.Equals(value);
+            });
+        }
+
     }
 }
