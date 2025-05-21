@@ -12,8 +12,33 @@
         Width="800">
 
     <DockPanel>
-        
+
         <DockPanel DockPanel.Dock="Top">
+            <ToolBar Width="165" Margin="0" >
+                <ToolBar.Header>
+                    <TextBlock 
+                        Margin="0,5,0,5"
+                        Text="Advanced Search Control"
+                        HorizontalAlignment="Left" />
+                </ToolBar.Header>
+                <TextBlock 
+                Margin="5"
+                Text="Property"
+                HorizontalAlignment="Left"/>
+                <ComboBox HorizontalAlignment="Left" VerticalAlignment="Top" Name="PropertySelector" Width="120" Margin="5" GotFocus="ComboBoxFocus" SelectedItem="{Binding PropertySelected}"/>
+                <TextBlock 
+                Margin="5"
+                Text="Value"
+                HorizontalAlignment="Left"/>
+                <TextBox
+                Margin="5"
+                Name="AdvancedSearchTextBox"
+                Text="{Binding AdvancedSearchText, UpdateSourceTrigger=PropertyChanged}"
+                Width="200"
+                HorizontalAlignment="Left" />
+                <Button Content="Search"
+                        Command="{Binding AdvancedSearchCommand}"/>
+            </ToolBar>
             <TextBlock 
                    Margin="5"
                    Text="Search: "
@@ -24,6 +49,7 @@
                  Width="200"
                  VerticalAlignment="Top"
                  HorizontalAlignment="Left" />
+
         </DockPanel>
 
         <DataGrid x:Name="EmployeesDataGrid"

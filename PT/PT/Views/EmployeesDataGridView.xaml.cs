@@ -7,6 +7,7 @@ using System.Collections.ObjectModel;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Reflection;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -24,11 +25,12 @@ namespace PT.Views
     public partial class EmployeesDataGridView : Window
     {
         private EmployeeModel _editedEmployee;
+        private EmployeesDataGridViewModel _vm;
         public EmployeesDataGridView(CompanyModel company)
         {
             InitializeComponent();
-            EmployeesDataGridViewModel vm = new EmployeesDataGridViewModel(company);
-            DataContext = vm;
+            _vm = new EmployeesDataGridViewModel(company);
+            DataContext = _vm;
         }
 
         private void DataGrid_CellEditEnding(object sender, DataGridCellEditEndingEventArgs e)
@@ -127,5 +129,18 @@ namespace PT.Views
                 );
             }
         }
+
+        private void ComboBoxFocus(object sender, RoutedEventArgs e)
+        {
+            if (PropertySelector.Items.Count == 0)
+            {
+                var properties = _vm.DataType.GetProperties();
+
+                var allowedProperties = properties.Where(p => p.PropertyType == typeof(String) || p.PropertyType == typeof(int)).Select(p => p.Name).ToList();
+                
+                PropertySelector.ItemsSource = allowedProperties;
+            }
+        }
+
     }
 }

@@ -1,5 +1,6 @@
 ﻿using PT.Commands.EmployeeCommands;
 using PT.Commands.EmployeeTreeCommands;
+using PT.Commands.MenuPanelCommands;
 using PT.Models;
 using System;
 using System.Collections.Generic;
@@ -31,6 +32,11 @@ namespace PT.ViewModels
         public ICollectionView EmployeesView
         {
             get => _employeesView;
+            set
+            {
+                _employeesView = value;
+                OnPropertyChanged(nameof(EmployeesView));
+            }
         }
 
 		private EmployeeModel? _selectedEmployee;
@@ -61,8 +67,45 @@ namespace PT.ViewModels
             }
         }
 
+        private String _advancedSearchText;
+
+        public string AdvancedSearchText
+        {
+            get => _advancedSearchText;
+            set
+            {
+                _advancedSearchText = value;
+                OnPropertyChanged(nameof(AdvancedSearchText));
+            }
+        }
+
+        private String _propertySelected;
+
+        public String PropertySelected
+        {
+            get => _propertySelected;
+            set
+            {
+                _propertySelected = value;
+                OnPropertyChanged(nameof(PropertySelected));
+            }
+        }
+
+        private Type _dataType;
+        public Type DataType 
+        {
+            get => _dataType ;
+            set
+            {
+                _dataType = value;
+                OnPropertyChanged(nameof(DataType));
+            }
+        }
+
         public ICommand CreateEmployeeCommand { get; }
         public ICommand DeleteEmployeeCommand { get; }
+
+        public ICommand AdvancedSearchCommand { get; }
 
 		public EmployeesDataGridViewModel(CompanyModel company)
         {
@@ -73,12 +116,15 @@ namespace PT.ViewModels
             };
             CreateEmployeeCommand = new CreateEmployeeCommand(_company);
             DeleteEmployeeCommand = new DeleteEmployeeCommand(_company);
+            AdvancedSearchCommand = new AdvancedSearchCommand<EmployeeModel>(_company.Employees,this);
+            _dataType = typeof(EmployeeModel);
             _searchText = "";
             _employeesView = CollectionViewSource.GetDefaultView(_company.Employees);
             _employeesView.Filter = FilterEmployees;
+            _advancedSearchText = "";
         }
 
-        private bool FilterEmployees(object obj)
+        public bool FilterEmployees(object obj)
         {
             if (obj is EmployeeModel employee)
             {
@@ -91,7 +137,10 @@ namespace PT.ViewModels
                        employee.Holiday.AdditionalHoliday.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase) ||
                        employee.Holiday.HolidayMonth.ToString().Contains(SearchText, StringComparison.OrdinalIgnoreCase);
             }
+
             return false;
         }
+
+
     }
 }

@@ -1,4 +1,5 @@
 ﻿using PT.Enums;
+using PT.Utils.Lab_9;
 using PT.Views;
 using System;
 using System.Collections.Generic;
@@ -15,7 +16,7 @@ namespace PT.Models
     {
         [XmlArray("Employees")]
         [XmlArrayItem("Employee")]
-        public ObservableCollection<EmployeeModel> Employees
+        public SmartCollection<EmployeeModel> Employees
         {
             get; 
             set;
