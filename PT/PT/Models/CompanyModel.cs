@@ -1,4 +1,6 @@
-﻿using PT.Views;
+﻿using PT.Enums;
+using PT.Utils.Lab_9;
+using PT.Views;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -14,7 +16,7 @@ namespace PT.Models
     {
         [XmlArray("Employees")]
         [XmlArrayItem("Employee")]
-        public ObservableCollection<EmployeeModel> Employees
+        public SmartCollection<EmployeeModel> Employees
         {
             get; 
             set;
@@ -24,8 +26,6 @@ namespace PT.Models
         {
             Employees = new();
         }
-
-
 
         public void AddEmployee(EmployeeModel employee)
         {

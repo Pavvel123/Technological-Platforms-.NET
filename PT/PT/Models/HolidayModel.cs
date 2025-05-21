@@ -8,14 +8,14 @@ using System.Threading.Tasks;
 namespace PT.Models
 {
     [Serializable]
-    public class HolidayModel
+    public class HolidayModel : IComparable<HolidayModel>
     {
         public int PrimaryHoliday { get; set; }
 
 		private int _additionalHoliday;
 		public int AdditionalHoliday
         {
-            get { return _additionalHoliday; }
+            get => _additionalHoliday;
             set
             {
                 if (value < 1 || value > 10)
@@ -40,9 +40,16 @@ namespace PT.Models
             return $"Holiday: prim: {PrimaryHoliday}, add: {AdditionalHoliday}, month: {HolidayMonth}";
         }
 
-        public HolidayModel()
+        public int CompareTo(HolidayModel? other)
         {
-            PrimaryHoliday = 0 ;
+            if (other == null)
+            {
+                return 1;
+            }
+            else
+            {
+                return PrimaryHoliday.CompareTo(other.PrimaryHoliday);
+            }
         }
 	}
 }

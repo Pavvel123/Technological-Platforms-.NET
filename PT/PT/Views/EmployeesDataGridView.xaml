@@ -1,0 +1,93 @@
+﻿<Window x:Class="PT.Views.EmployeesDataGridView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:PT.Views"
+        xmlns:vm="clr-namespace:PT.ViewModels"
+        xmlns:models="clr-namespace:PT.Models"
+        mc:Ignorable="d"
+        Title="EmployeesDataGridView"
+        Height="450"
+        Width="800">
+
+    <DockPanel>
+
+        <DockPanel DockPanel.Dock="Top">
+            <ToolBar Width="165" Margin="0" >
+                <ToolBar.Header>
+                    <TextBlock 
+                        Margin="0,5,0,5"
+                        Text="Advanced Search Control"
+                        HorizontalAlignment="Left" />
+                </ToolBar.Header>
+                <TextBlock 
+                Margin="5"
+                Text="Property"
+                HorizontalAlignment="Left"/>
+                <ComboBox HorizontalAlignment="Left" VerticalAlignment="Top" Name="PropertySelector" Width="120" Margin="5" GotFocus="ComboBoxFocus" SelectedItem="{Binding PropertySelected}"/>
+                <TextBlock 
+                Margin="5"
+                Text="Value"
+                HorizontalAlignment="Left"/>
+                <TextBox
+                Margin="5"
+                Name="AdvancedSearchTextBox"
+                Text="{Binding AdvancedSearchText, UpdateSourceTrigger=PropertyChanged}"
+                Width="200"
+                HorizontalAlignment="Left" />
+                <Button Content="Search"
+                        Command="{Binding AdvancedSearchCommand}"/>
+            </ToolBar>
+            <TextBlock 
+                   Margin="5"
+                   Text="Search: "
+                   HorizontalAlignment="Center" />
+            <TextBox DockPanel.Dock="Top"
+                 Margin="5"
+                 Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                 Width="200"
+                 VerticalAlignment="Top"
+                 HorizontalAlignment="Left" />
+
+        </DockPanel>
+
+        <DataGrid x:Name="EmployeesDataGrid"
+                  AutoGenerateColumns="False"
+                  BeginningEdit="EmployeesDataGrid_BeginningEdit"
+                  CellEditEnding="DataGrid_CellEditEnding"
+                  ItemsSource="{Binding EmployeesView}"
+                  SelectedItem="{Binding SelectedEmployee}">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID"
+                                    Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Name"
+                                    Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Surname"
+                                    Binding="{Binding Surname}"/>
+                <DataGridTextColumn Header="Position"
+                                    Binding="{Binding Position}"/>
+                <DataGridTextColumn Header="Salary"
+                                    Binding="{Binding Salary}"/>
+                <DataGridTextColumn Header="Internship"
+                                    Binding="{Binding Internship}"/>
+                <DataGridTextColumn Header="Primary holiday"
+                                    Binding="{Binding Holiday.PrimaryHoliday}"/>
+                <DataGridTextColumn Header="Additional holiday"
+                                    Binding="{Binding Holiday.AdditionalHoliday}"/>
+                <DataGridTextColumn Header="Holiday month"
+                                    Binding="{Binding Holiday.HolidayMonth}"/>
+            </DataGrid.Columns>
+            <DataGrid.ContextMenu>
+                <ContextMenu>
+                    <MenuItem Header="Add Employee"
+                              Command="{Binding CreateEmployeeCommand}"
+                              CommandParameter="{Binding SelectedEmployee}"/>
+                    <MenuItem Header="Remove Employee"
+                              Command="{Binding DeleteEmployeeCommand}"
+                              CommandParameter="{Binding SelectedEmployee}"/>
+                </ContextMenu>
+            </DataGrid.ContextMenu>
+        </DataGrid>
+    </DockPanel>
+</Window>

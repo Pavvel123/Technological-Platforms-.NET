@@ -112,13 +112,20 @@ namespace PT.ViewModels
         }
 
         public ICommand ConfirmAddingEmployeeCommand { get; }
-        public ICommand CancelAddingEmployeeCommand { get; }
 
         public Action CloseAction { get; set; }
 
         public AddEmployeeViewModel(CompanyModel company, EmployeeModel supervisorEmployee)
         {
-            SupervisorEmployee = supervisorEmployee;
+            _supervisorEmployee = supervisorEmployee;
+            _name = supervisorEmployee.Name;
+            _surname = supervisorEmployee.Surname;
+            _position = supervisorEmployee.Position;
+            _internship = supervisorEmployee.Internship;
+            _salary = supervisorEmployee.Salary;
+            _primaryHolidays = supervisorEmployee.Holiday.PrimaryHoliday;
+            _additionalHolidays = supervisorEmployee.Holiday.AdditionalHoliday;
+            _holidayMonth = supervisorEmployee.Holiday.HolidayMonth;
             ConfirmAddingEmployeeCommand = new ConfirmAddingEmployeeCommand(company, this);
         }
     }
