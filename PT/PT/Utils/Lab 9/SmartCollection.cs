@@ -44,19 +44,23 @@ namespace PT.Utils.Lab_9
             OnCollectionChanged(new System.Collections.Specialized.NotifyCollectionChangedEventArgs(System.Collections.Specialized.NotifyCollectionChangedAction.Reset));
         }
 
-        public IEnumerable<T> Find<K>(Expression<Func<T, K>> expression, K value)
+        public IEnumerable<T> Find(string propertyName, string stringValue)
         {
-            var property = (expression.Body as MemberExpression)?.Member as PropertyInfo;
-            if (property == null)
-                throw new ArgumentException("Invalid property expression");
+            var property = typeof(T).GetProperty(propertyName);
 
-            if (property.PropertyType != typeof(string) && property.PropertyType != typeof(int))
-                throw new ArgumentException("Search is only supported for string or int properties");
+            if (property.PropertyType != typeof(String) && property.PropertyType != typeof(int))
+            {
+                throw new ArgumentException($"Property '{propertyName}' is not of type String or int");
+            }
+
+            if (property == null)
+                throw new ArgumentException($"Property '{propertyName}' does not exist on type '{typeof(T).Name}'");
 
             return this.Where(item =>
             {
-                var propertyValue = property.GetValue(item);
-                return propertyValue != null && propertyValue.Equals(value);
+                var propertyValue = property.GetValue(item).ToString();
+                
+                return propertyValue != null && propertyValue.Contains(stringValue, StringComparison.OrdinalIgnoreCase);
             });
         }
 
