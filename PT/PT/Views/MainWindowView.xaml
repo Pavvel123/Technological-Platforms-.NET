@@ -43,6 +43,10 @@
                 <MenuItem Header="DataGrid"
                           Command="{Binding ShowDataGridCommand}"/>
             </MenuItem>
+            <MenuItem Header="Lab10">
+                <MenuItem Header="Delegate"
+                          Command="{Binding DelegateCommand}"/>
+            </MenuItem>
         </Menu>
 
         <Grid>
