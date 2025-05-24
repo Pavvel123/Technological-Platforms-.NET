@@ -46,6 +46,8 @@
             <MenuItem Header="Lab10">
                 <MenuItem Header="Delegate"
                           Command="{Binding DelegateCommand}"/>
+                <MenuItem Header="Async-Await"
+                          Command="{Binding AsyncAwaitCommand}"/>
             </MenuItem>
         </Menu>
 

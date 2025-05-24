@@ -72,6 +72,7 @@ namespace PT.ViewModels
         public ICommand XhtmlCommand { get; }
         public ICommand ShowDataGridCommand { get; }
         public ICommand DelegateCommand { get; }
+        public ICommand AsyncAwaitCommand { get; }
 
 
         public MainViewModel()
@@ -95,6 +96,7 @@ namespace PT.ViewModels
             XhtmlCommand = new XhtmlCommand(_company);
             ShowDataGridCommand = new ShowDataGridCommand(_company);
             DelegateCommand = new DelegateCommand(_company);
+            AsyncAwaitCommand = new AsyncAwaitCommand(_company);
         }
     }
 }
