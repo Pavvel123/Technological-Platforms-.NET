@@ -1,15 +1,19 @@
-﻿using PT.Models;
+﻿using PT.Commands;
+using PT.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 
 namespace PT.ViewModels
 {
     public class AsyncViewModel : BaseViewModel
     {
+        public ICommand StopCalculationCommand => new RelayCommand(_ => StopCalculation());
+
         private readonly CompanyModel _company;
         private CancellationTokenSource _cts;
 
