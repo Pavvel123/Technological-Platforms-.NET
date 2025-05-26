@@ -12,52 +12,60 @@ namespace PT.ViewModels
 {
     public class AsyncViewModel : BaseViewModel
     {
-        public ICommand StopCalculationCommand => new RelayCommand(_ => StopCalculation());
-
         private readonly CompanyModel _company;
         private CancellationTokenSource _cts;
+        private bool _isCalculating;
 
         public string AverageInternship { get; set; } = "Not calculated yet";
         public string AverageSalary { get; set; } = "Not calculated yet";
         public string AverageHoliday { get; set; } = "Not calculated yet";
 
+
+        public ICommand StartCalculationCommand { get; }
+        public ICommand StopCalculationCommand { get; }
+
         public AsyncViewModel(CompanyModel company)
         {
             _company = company;
+            StartCalculationCommand = new RelayCommand(StartCalculation);
+            StopCalculationCommand = new RelayCommand(StopCalculation);
         }
 
-        public async Task StartCalculationAsync()
+        private async void StartCalculation(object parameter)
         {
+            if (_isCalculating) return;
+
+            _isCalculating = true;
             _cts = new CancellationTokenSource();
 
             try
             {
-                await Task.Run(async () =>
+                while (_isCalculating && !_cts.Token.IsCancellationRequested)
                 {
-                    while (!_cts.Token.IsCancellationRequested)
+                    var employees = GetAllEmployees(_company.Employees);
+
+                    // Rozpocznij wszystkie obliczenia równolegle
+                    var avgInternshipTask = CalculateAverageAsync(employees, e => e.Internship);
+                    var avgSalaryTask = CalculateAverageAsync(employees, e => (double)e.Salary);
+                    var avgHolidayTask = CalculateAverageAsync(employees, e => e.Holiday.PrimaryHoliday + e.Holiday.AdditionalHoliday);
+
+                    // Czekaj na zakończenie wszystkich obliczeń
+                    await Task.WhenAll(avgInternshipTask, avgSalaryTask, avgHolidayTask);
+
+                    // Aktualizuj UI
+                    Application.Current.Dispatcher.Invoke(() =>
                     {
-                        var employees = GetAllEmployees(_company.Employees);
+                        AverageInternship = $"Average Internship: {avgInternshipTask.Result:F2} years";
+                        AverageSalary = $"Average Salary: {avgSalaryTask.Result:C2}";
+                        AverageHoliday = $"Average Holiday: {avgHolidayTask.Result:F2} days";
+                        OnPropertyChanged(nameof(AverageInternship));
+                        OnPropertyChanged(nameof(AverageSalary));
+                        OnPropertyChanged(nameof(AverageHoliday));
+                    });
 
-                        // Obliczenia asynchroniczne
-                        var avgInternshipTask = CalculateAverageAsync(employees, e => e.Internship);
-                        var avgSalaryTask = CalculateAverageAsync(employees, e => (double)e.Salary);
-                        var avgHolidayTask = CalculateAverageAsync(employees, e => e.Holiday.PrimaryHoliday + e.Holiday.AdditionalHoliday);
-
-                        await Task.WhenAll(avgInternshipTask, avgSalaryTask, avgHolidayTask);
-
-                        Application.Current.Dispatcher.Invoke(() =>
-                        {
-                            AverageInternship = $"Average Internship: {avgInternshipTask.Result:F2} years";
-                            AverageSalary = $"Average Salary: {avgSalaryTask.Result:C2}";
-                            AverageHoliday = $"Average Holiday: {avgHolidayTask.Result:F2} days";
-                            OnPropertyChanged(nameof(AverageInternship));
-                            OnPropertyChanged(nameof(AverageSalary));
-                            OnPropertyChanged(nameof(AverageHoliday));
-                        });
-
-                        await Task.Delay(1000, _cts.Token);
-                    }
-                }, _cts.Token);
+                    // Odczekaj sekundę przed następnym obliczeniem
+                    await Task.Delay(1000, _cts.Token);
+                }
             }
             catch (OperationCanceledException)
             {
@@ -67,14 +75,17 @@ namespace PT.ViewModels
             {
                 MessageBox.Show($"Error in calculation: {ex.Message}");
             }
+            finally
+            {
+                _isCalculating = false;
+            }
         }
 
-
-        public void StopCalculation()
+        private void StopCalculation(object parameter)
         {
+            _isCalculating = false;
             _cts?.Cancel();
         }
-
         private async Task<double> CalculateAverageAsync(IEnumerable<EmployeeModel> employees, Func<EmployeeModel, double> selector)
         {
             return await Task.Run(() =>
@@ -84,12 +95,13 @@ namespace PT.ViewModels
 
                 foreach (var employee in employees)
                 {
+                    _cts.Token.ThrowIfCancellationRequested();
                     sum += selector(employee);
                     count++;
                 }
 
                 return count > 0 ? sum / count : 0;
-            });
+            }, _cts.Token);
         }
 
         private List<EmployeeModel> GetAllEmployees(IEnumerable<EmployeeModel> employees)
