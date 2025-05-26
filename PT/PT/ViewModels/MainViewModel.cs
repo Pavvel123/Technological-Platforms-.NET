@@ -74,6 +74,7 @@ namespace PT.ViewModels
         public ICommand DelegateCommand { get; }
         public ICommand AsyncAwaitCommand { get; }
         public ICommand TaskCommand { get; }
+        public ICommand BackgroundWorkerCommand { get; }
 
 
         public MainViewModel()
@@ -99,6 +100,7 @@ namespace PT.ViewModels
             DelegateCommand = new DelegateCommand(_company);
             AsyncAwaitCommand = new AsyncAwaitCommand(_company);
             TaskCommand = new TaskCommand(_company);
+            BackgroundWorkerCommand = new BackgroundWorkerCommand(_company);
         }
     }
 }

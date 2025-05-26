@@ -68,13 +68,9 @@ namespace PT.ViewModels
 
                         Task.Delay(1000, _cts.Token).Wait(_cts.Token);
                     }
-                    catch (OperationCanceledException) { /* Anulowanie jest oczekiwane */ }
-                    catch (Exception ex)
+                    catch (OperationCanceledException) {}
+                    catch (Exception)
                     {
-                        if (uiContext != null)
-                            uiContext.Post(_ => MessageBox.Show($"Error: {ex.Message}"), null);
-                        else
-                            Application.Current.Dispatcher.Invoke(() => MessageBox.Show($"Error: {ex.Message}"));
                     }
                 }
             }, _cts.Token);

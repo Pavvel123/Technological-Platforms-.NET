@@ -50,6 +50,8 @@
                           Command="{Binding DelegateCommand}"/>
                 <MenuItem Header="Async-Await"
                           Command="{Binding AsyncAwaitCommand}"/>
+                <MenuItem Header="BackgroundWorker" 
+                          Command="{Binding BackgroundWorkerCommand}"/>
             </MenuItem>
         </Menu>
 
