@@ -19,7 +19,7 @@ namespace PT.Commands.MenuPanelCommands.Lab_10
             _company = company;
         }
 
-        public override async void Execute(object parameter)
+        public override void Execute(object parameter)
         {
             var viewModel = new AsyncViewModel(_company);
             var window = new AsyncView
@@ -27,8 +27,6 @@ namespace PT.Commands.MenuPanelCommands.Lab_10
                 DataContext = viewModel
             };
             window.Show();
-
-            await viewModel.StartCalculationAsync();
         }
     }
 }
