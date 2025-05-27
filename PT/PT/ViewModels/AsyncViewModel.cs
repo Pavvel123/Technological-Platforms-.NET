@@ -20,6 +20,27 @@ namespace PT.ViewModels
         public string AverageSalary { get; set; } = "Not calculated yet";
         public string AverageHoliday { get; set; } = "Not calculated yet";
 
+        private int _employeesNumber;
+        public int EmployeesNumber
+        {
+            get => _employeesNumber;
+            set
+            {
+                _employeesNumber = value;
+                OnPropertyChanged(nameof(EmployeesNumber));
+            }
+        }
+
+        private int _calulatedEmployees;
+        public int CalculatedEmployees
+        {
+            get => _calulatedEmployees;
+            set
+            {
+                _calulatedEmployees = value;
+                OnPropertyChanged(nameof(CalculatedEmployees));
+            }
+        }
 
         public ICommand StartCalculationCommand { get; }
         public ICommand StopCalculationCommand { get; }
@@ -29,12 +50,14 @@ namespace PT.ViewModels
             _company = company;
             StartCalculationCommand = new RelayCommand(StartCalculation);
             StopCalculationCommand = new RelayCommand(StopCalculation);
+            _calulatedEmployees = 0;
+            EmployeesNumber = GetAllEmployees(company.Employees).Count * 3;
         }
 
         private async void StartCalculation(object parameter)
         {
+            
             if (_isCalculating) return;
-
             _isCalculating = true;
             _cts = new CancellationTokenSource();
 
@@ -42,7 +65,9 @@ namespace PT.ViewModels
             {
                 while (_isCalculating && !_cts.Token.IsCancellationRequested)
                 {
+                    CalculatedEmployees = 0;
                     var employees = GetAllEmployees(_company.Employees);
+                    EmployeesNumber = employees.Count * 3;
 
                     // Rozpocznij wszystkie obliczenia równolegle
                     var avgInternshipTask = CalculateAverageAsync(employees, e => e.Internship);
@@ -58,6 +83,7 @@ namespace PT.ViewModels
                         AverageInternship = $"Average Internship: {avgInternshipTask.Result:F2} years";
                         AverageSalary = $"Average Salary: {avgSalaryTask.Result:C2}";
                         AverageHoliday = $"Average Holiday: {avgHolidayTask.Result:F2} days";
+                        CalculatedEmployees = EmployeesNumber;
                         OnPropertyChanged(nameof(AverageInternship));
                         OnPropertyChanged(nameof(AverageSalary));
                         OnPropertyChanged(nameof(AverageHoliday));
@@ -97,6 +123,8 @@ namespace PT.ViewModels
                 {
                     _cts.Token.ThrowIfCancellationRequested();
                     sum += selector(employee);
+                    CalculatedEmployees += 1;
+                    OnPropertyChanged(nameof(CalculatedEmployees));
                     count++;
                 }
 

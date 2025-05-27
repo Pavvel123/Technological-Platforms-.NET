@@ -24,12 +24,34 @@ namespace PT.ViewModels
         public ICommand StartCalculationCommand { get; }
         public ICommand StopCalculationCommand { get; }
 
+        private int _employeesNumber;
+        public int EmployeesNumber
+        {
+            get => _employeesNumber;
+            set
+            {
+                _employeesNumber = value;
+                OnPropertyChanged(nameof(EmployeesNumber));
+            }
+        }
 
+        private int _calulatedEmployees;
+        public int CalculatedEmployees
+        {
+            get => _calulatedEmployees;
+            set
+            {
+                _calulatedEmployees = value;
+                OnPropertyChanged(nameof(CalculatedEmployees));
+            }
+        }
         public BackgroundWorkerViewModel(CompanyModel company)
         {
             _company = company;
             StartCalculationCommand = new RelayCommand(StartCalculation);
             StopCalculationCommand = new RelayCommand(StopCalculation);
+            _calulatedEmployees = 0;
+            EmployeesNumber = GetAllEmployees(company.Employees).Count * 3;
         }
 
         private void StartCalculation(object parameter)
@@ -47,6 +69,7 @@ namespace PT.ViewModels
             {
                 while (_isCalculating)
                 {
+                    CalculatedEmployees = 0;
                     if (_worker.CancellationPending)
                     {
                         e.Cancel = true;
@@ -54,6 +77,7 @@ namespace PT.ViewModels
                     }
 
                     var employees = GetAllEmployees(_company.Employees);
+                    EmployeesNumber = employees.Count * 3;
 
                     // Obliczenia
                     var results = new
@@ -65,7 +89,6 @@ namespace PT.ViewModels
                     };
 
                     _worker.ReportProgress(0, results);
-
                     System.Threading.Thread.Sleep(1000);
                 }
             };
@@ -103,6 +126,7 @@ namespace PT.ViewModels
                 if (_worker.CancellationPending)
                     return 0;
 
+                CalculatedEmployees += 1;
                 sum += selector(employee);
                 count++;
             }

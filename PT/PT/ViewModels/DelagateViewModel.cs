@@ -22,6 +22,28 @@ namespace PT.ViewModels
         public string AverageSalary { get; set; } = "Not calculated yet";
         public string AverageHoliday { get; set; } = "Not calculated yet";
 
+        private int _employeesNumber;
+        public int EmployeesNumber
+        {
+            get => _employeesNumber;
+            set
+            {
+                _employeesNumber = value;
+                OnPropertyChanged(nameof(EmployeesNumber));
+            }
+        }
+
+        private int _calculatedEmployees;
+        public int CalculatedEmployees
+        {
+            get => _calculatedEmployees;
+            set
+            {
+                _calculatedEmployees = value;
+                OnPropertyChanged(nameof(CalculatedEmployees));
+            }
+        }
+
         public ICommand StartCalculationCommand { get; }
         public ICommand StopCalculationCommand { get; }
 
@@ -30,6 +52,8 @@ namespace PT.ViewModels
             _company = company;
             StartCalculationCommand = new RelayCommand(StartCalculation);
             StopCalculationCommand = new RelayCommand(StopCalculation);
+            _calculatedEmployees = 0;
+            EmployeesNumber = GetAllEmployees(company.Employees).Count * 3;
         }
 
         private void StartCalculation(object parameter)
@@ -45,12 +69,16 @@ namespace PT.ViewModels
                 {
                     try
                     {
+                        CalculatedEmployees = 0;
                         var employees = GetAllEmployees(_company.Employees);
+                        EmployeesNumber = employees.Count * 3;
+
+                        var progress = new Progress<int>(value => CalculatedEmployees += value);
 
                         // Wywołanie obliczeń poprzez delegaty
-                        double avgInternship = Delegates.AverageInternshipDelegate(employees);
-                        double avgSalary = Delegates.AverageSalaryDelegate(employees);
-                        double avgHoliday = Delegates.AverageHolidayDelegate(employees);
+                        double avgInternship = Delegates.AverageInternshipDelegate(employees, progress);
+                        double avgSalary = Delegates.AverageSalaryDelegate(employees, progress);
+                        double avgHoliday = Delegates.AverageHolidayDelegate(employees, progress);
 
                         Application.Current.Dispatcher.Invoke(() =>
                         {
@@ -61,6 +89,8 @@ namespace PT.ViewModels
                             OnPropertyChanged(nameof(AverageSalary));
                             OnPropertyChanged(nameof(AverageHoliday));
                         });
+
+                        CalculatedEmployees = EmployeesNumber;
 
                         Thread.Sleep(1000);
                     }
