@@ -28,7 +28,8 @@
                     Margin="5" Padding="10,5"/>
             <Button Content="Stop Calculation" 
                     Command="{Binding StopCalculationCommand}" 
-                    Margin="5" Padding="10,5"/>    
+                    Margin="5" Padding="10,5"/>
         </StackPanel>
+        <ProgressBar HorizontalAlignment="Center" Height="39" Margin="0,190,0,0" Grid.Row="4" VerticalAlignment="Top" Width="760" Value="{Binding CalculatedEmployees}" Minimum ="0" Maximum="{Binding EmployeesNumber}"/>
     </Grid>
 </Window>

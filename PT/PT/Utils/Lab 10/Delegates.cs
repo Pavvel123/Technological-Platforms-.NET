@@ -9,10 +9,10 @@ namespace PT.Utils.Lab_10
 {
     public class Delegates
     {
-        public delegate double CalculateAverageDelegate(IEnumerable<EmployeeModel> employees);
+        public delegate double CalculateAverageDelegate(IEnumerable<EmployeeModel> employees, IProgress<int> progress);
 
 
-        public static double CalculateAverage(IEnumerable<EmployeeModel> employees, Func<EmployeeModel, double> selector)
+        public static double CalculateAverage(IEnumerable<EmployeeModel> employees, Func<EmployeeModel, double> selector, IProgress<int> progress)
         {
             double sum = 0;
             int count = 0;
@@ -21,15 +21,16 @@ namespace PT.Utils.Lab_10
             {
                 sum += selector(employee);
                 count++;
+                progress.Report(count);
             }
 
             return count > 0 ? sum / count : 0;
         }
 
-        public static CalculateAverageDelegate AverageInternshipDelegate = employees => CalculateAverage(employees, e => e.Internship);
+        public static CalculateAverageDelegate AverageInternshipDelegate = (employees, progress) => CalculateAverage(employees, e => e.Internship, progress);
 
-        public static CalculateAverageDelegate AverageSalaryDelegate = employees => CalculateAverage(employees, e => (double)e.Salary);
+        public static CalculateAverageDelegate AverageSalaryDelegate = (employees, progress) => CalculateAverage(employees, e => (double)e.Salary, progress);
 
-        public static CalculateAverageDelegate AverageHolidayDelegate = employees => CalculateAverage(employees, e => e.Holiday.PrimaryHoliday + e.Holiday.AdditionalHoliday);
+        public static CalculateAverageDelegate AverageHolidayDelegate = (employees, progress) => CalculateAverage(employees, e => e.Holiday.PrimaryHoliday + e.Holiday.AdditionalHoliday, progress);
     }
 }

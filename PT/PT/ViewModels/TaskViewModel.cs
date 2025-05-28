@@ -23,11 +23,34 @@ namespace PT.ViewModels
         public ICommand StartCalculationCommand { get; }
         public ICommand StopCalculationCommand { get; }
 
+        private int _employeesNumber;
+        public int EmployeesNumber
+        {
+            get => _employeesNumber;
+            set
+            {
+                _employeesNumber = value;
+                OnPropertyChanged(nameof(EmployeesNumber));
+            }
+        }
+
+        private int _calulatedEmployees;
+        public int CalculatedEmployees
+        {
+            get => _calulatedEmployees;
+            set
+            {
+                _calulatedEmployees = value;
+                OnPropertyChanged(nameof(CalculatedEmployees));
+            }
+        }
         public TaskViewModel(CompanyModel company)
         {
             _company = company;
             StartCalculationCommand = new RelayCommand(StartCalculation);
             StopCalculationCommand = new RelayCommand(StopCalculation);
+            _calulatedEmployees = 0;
+            EmployeesNumber = GetAllEmployees(company.Employees).Count * 3;
         }
 
         private void StartCalculation(object parameter)
@@ -45,7 +68,9 @@ namespace PT.ViewModels
                 {
                     try
                     {
+                        CalculatedEmployees = 0;
                         var employees = GetAllEmployees(_company.Employees);
+                        EmployeesNumber = employees.Count * 3;
 
                         Task<double> internTask = CalculateAverageAsync(employees, e => e.Internship);
                         Task<double> salaryTask = CalculateAverageAsync(employees, e => (double)e.Salary);
@@ -64,6 +89,7 @@ namespace PT.ViewModels
                                 {
                                     uiContext.Post(_ => UpdateUI(internTask, salaryTask, holidayTask), null);
                                 }
+                                CalculatedEmployees = EmployeesNumber;
                             }, _cts.Token);
 
                         Task.Delay(1000, _cts.Token).Wait(_cts.Token);
@@ -100,6 +126,7 @@ namespace PT.ViewModels
                 {
                     _cts.Token.ThrowIfCancellationRequested();
                     sum += selector(employee);
+                    CalculatedEmployees += 1;
                     count++;
                 }
 
