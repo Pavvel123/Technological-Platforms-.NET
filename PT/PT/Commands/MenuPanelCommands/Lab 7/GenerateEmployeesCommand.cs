@@ -19,7 +19,7 @@ namespace PT.Commands.EmployeeCommands
 
         public override void Execute(object parameter)
         {
-            List<EmployeeModel> employees = EmployeeModel.GenerateEmployees(1000);
+            List<EmployeeModel> employees = EmployeeModel.GenerateEmployees(10000);
             _company.PopulateEmployees(employees);
         }
     }

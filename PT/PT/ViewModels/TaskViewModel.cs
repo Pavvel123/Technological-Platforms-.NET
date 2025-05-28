@@ -89,9 +89,8 @@ namespace PT.ViewModels
                                 {
                                     uiContext.Post(_ => UpdateUI(internTask, salaryTask, holidayTask), null);
                                 }
+                                CalculatedEmployees = EmployeesNumber;
                             }, _cts.Token);
-
-                        CalculatedEmployees = EmployeesNumber;
 
                         Task.Delay(1000, _cts.Token).Wait(_cts.Token);
                     }
