@@ -2,6 +2,7 @@
 using PT.Commands.EmployeeCommands;
 using PT.Commands.EmployeeTreeCommands;
 using PT.Commands.MenuPanelCommands;
+using PT.Commands.MenuPanelCommands.Lab_10;
 using PT.Models;
 using System;
 using System.Collections.Generic;
@@ -70,6 +71,10 @@ namespace PT.ViewModels
         public ICommand XPathCommand { get; }
         public ICommand XhtmlCommand { get; }
         public ICommand ShowDataGridCommand { get; }
+        public ICommand DelegateCommand { get; }
+        public ICommand AsyncAwaitCommand { get; }
+        public ICommand TaskCommand { get; }
+        public ICommand BackgroundWorkerCommand { get; }
 
 
         public MainViewModel()
@@ -92,6 +97,10 @@ namespace PT.ViewModels
             XPathCommand = new XPathCommand();
             XhtmlCommand = new XhtmlCommand(_company);
             ShowDataGridCommand = new ShowDataGridCommand(_company);
+            DelegateCommand = new DelegateCommand(_company);
+            AsyncAwaitCommand = new AsyncAwaitCommand(_company);
+            TaskCommand = new TaskCommand(_company);
+            BackgroundWorkerCommand = new BackgroundWorkerCommand(_company);
         }
     }
 }

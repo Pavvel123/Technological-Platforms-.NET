@@ -43,6 +43,16 @@
                 <MenuItem Header="DataGrid"
                           Command="{Binding ShowDataGridCommand}"/>
             </MenuItem>
+            <MenuItem Header="Lab10">
+                <MenuItem Header="Task"
+                          Command="{Binding TaskCommand}"/>
+                <MenuItem Header="Delegate"
+                          Command="{Binding DelegateCommand}"/>
+                <MenuItem Header="Async-Await"
+                          Command="{Binding AsyncAwaitCommand}"/>
+                <MenuItem Header="BackgroundWorker" 
+                          Command="{Binding BackgroundWorkerCommand}"/>
+            </MenuItem>
         </Menu>
 
         <Grid>
